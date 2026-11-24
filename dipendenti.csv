@@ -1,0 +1,7 @@
+id,nome,cognome,email,data_assunzione,reparto,stipendio
+,Marco,Rossi,marco.rossi@example.it,,Amministrazione,2100.00
+,Giulia,Bianchi,giulia.bianchi@example.it,,Marketing,2350.00
+,Luca,Ferretti,luca.ferretti@example.it,,IT,2800.00
+,Sara,Conti,sara.conti@example.it,,Risorse Umane,2250.00
+,Davide,Rinaldi,davide.rinaldi@example.it,,IT,2600.00
+,Elena,Romano,elena.romano@example.it,,Marketing,2450.00
