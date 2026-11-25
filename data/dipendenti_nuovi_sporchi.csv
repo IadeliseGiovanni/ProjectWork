@@ -1,11 +1,26 @@
-nome,cognome,email,data_assunzione,reparto,stipendio
-Ada,Lovelace,ada.lovelace@example.it,15/01/2024,Amministrazione,"€ 2.100,00"
-Linus,Torvalds,linus.torvalds@example.it,2023-02-20,Marketing,"€2,350.50"
-Grace,Hopper,grace.hopper@example.it,01.03.2022,Risorse Umane,"€ 2.800,00"
-Ada,Lovelace,ada.lovelace@example.it,15/01/2024,Amministrazione,"€ 2.100,00"
-,NomeMancante,senza.nome@example.it,2021-06-05,Amministrazione,"€ 1.900,00"
-Alan,Turing,stipendio.nonvalido@example.it,2022-10-12,Amministrazione,non disponibile
-Katherine,Johnson,katherine.johnson@example.it,31/13/2020,Amministrazione,"€ 2.600,00"
-Margaret,Hamilton,linus.torvalds@example.it,2020-05-10,Amministrazione,"€ 3.100,00"
-Dorothy,Vaughan,dorothy.vaughan@example.it,2024-04-04,Reparto Sconosciuto,"€ 2.200,00"
-Mary,Jackson,,2024-05-14,Marketing,"€ 2.400,00"
+nome,cognome,email,data_assunzione,stipendio,reparto,id_reparto
+Marco,Rossi,marco.rossi@email.it,12/03/2021,€ 32.500,IT,101
+Laura,Bianchi,laura.bianchi@email.it,2020-07-15,€28.750,HR,102
+Giuseppe,Esposito,,15-09-2019,"€ 41.200,00",Finance,103
+Anna,Romano,anna.romano@email.it,03/11/22,€35.000,Marketing,104
+Luca,Ferrari,luca.ferrari@email.it,2018/01/25,€ 29.800,IT,101
+Sara,Russo,sara.russo@email.it,,€31.500,HR,102
+Matteo,Conti,matteo.conti@email.it,7 agosto 2020,€ 45.000,Finance,103
+Elena,De Luca,elena.deluca@email.it,2021-12-01,€ 33.200,Marketing,104
+Davide,Marino,davide.marino@email.it,01/02/2023,€ 27.900,IT,101
+Chiara,Greco,,2022-06-18,€ 38.750,HR,102
+Alessandro,Bruno,alessandro.bruno@email.it,2019/10/30,€ 42.600,Finance,103
+Francesca,Gallo,francesca.gallo@email.it,14-04-2021,€ 31.000,Marketing,104
+Marco,Rossi,marco.rossi@email.it,12/03/2021,€ 32.500,IT,101
+Andrea,Costa,andrea.costa@email.it,2020-02-29,€ 36.400,IT,101
+Valentina,Fontana,valentina.fontana@email.it,31/09/2022,€ 34.800,HR,102
+Simone,Moretti,simone.moretti@email.it,2021-05-17,€ 39.200,Finance,103
+Marta,Barbieri,marta.barbieri@email.it,18/01/2020,€ 30.500,Marketing,104
+Paolo,Rinaldi,paolo.rinaldi@email.it,2023-03-11,€ 28.300,IT,101
+Giulia,Leone,giulia.leone@email.it,05-12-2019,€ 44.100,HR,102
+Stefano,Pellegrini,stefano.pellegrini@email.it,2022/09/14,€ 37.600,Finance,103
+Roberta,Serra,roberta.serra@email.it,2020-11-03,€ 32.900,Marketing,104
+Nicola,Ferrara,nicola.ferrara@email.it,01/07/2021,€ 35.700,IT,101
+Ilaria,Piras,ilaria.piras@email.it,2022-01-20,€ 29.400,HR,102
+Tommaso,Sanna,tommaso.sanna@email.it,2018-12-10,€ 48.000,Finance,103
+Irene,Mancini,irene.mancini@email.it,10/10/2020,€ 33.900,Marketing,104

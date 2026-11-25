@@ -61,7 +61,7 @@ Il database PostgreSQL è il riferimento per il gestionale. Al primo avvio, se l
 
 ## Pipeline ETL (giorno 7)
 
-`src\etl.py` legge il CSV sintetico `data\dipendenti_nuovi_sporchi.csv`, normalizza stipendi e date, elimina duplicati e separa le righe non valide in `data\dipendenti_scartati.csv`. I record validi vengono caricati con `pandas.to_sql()` in una tabella di staging e poi inseriti in `dipendente`, associando il reparto al relativo ID. Le righe con dati obbligatori mancanti/non validi, reparto sconosciuto o email duplicata vengono scartate; una data assunzione assente o non valida viene caricata come `NULL`.
+`src\etl.py` genera `data\dipendenti_nuovi_sporchi.csv` con dati di esempio se il file non esiste, poi lo legge e pulisce con Pandas: elimina duplicati, converte date e stipendi, e scarta le righe con email o data assenti/non valide. Le righe scartate, con il motivo, vengono salvate in `data\dipendenti_scartati.csv`. I record validi vengono caricati con `pandas.to_sql()` nella tabella separata `dipendenti_puliti` del database `academy`; questa tabella viene ricreata a ogni esecuzione e non modifica le tabelle `dipendente` e `dipartimento` del gestionale.
 
 # ProjectWork
 Project work didattico: gestionale dipendenti con Python e PostgreSQL, in evoluzione verso analisi dati con Pandas/NumPy, pipeline ETL, visualizzazioni, machine learning e integrazione con AI generativa.
