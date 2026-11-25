@@ -3,9 +3,11 @@ import os
 import tempfile
 import psycopg2
 from psycopg2 import Error
+from pathlib import Path
 
 
-FILE_CSV = "dipendenti.csv"
+ROOT_PROGETTO = Path(__file__).resolve().parents[1]
+FILE_CSV = str(ROOT_PROGETTO / "data" / "dipendenti.csv")
 CAMPI_CSV = ["id", "nome", "cognome", "email", "data_assunzione", "reparto", "stipendio"]
 
 

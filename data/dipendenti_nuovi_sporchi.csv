@@ -1,0 +1,11 @@
+nome,cognome,email,data_assunzione,reparto,stipendio
+Ada,Lovelace,ada.lovelace@example.it,15/01/2024,Amministrazione,"€ 2.100,00"
+Linus,Torvalds,linus.torvalds@example.it,2023-02-20,Marketing,"€2,350.50"
+Grace,Hopper,grace.hopper@example.it,01.03.2022,Risorse Umane,"€ 2.800,00"
+Ada,Lovelace,ada.lovelace@example.it,15/01/2024,Amministrazione,"€ 2.100,00"
+,NomeMancante,senza.nome@example.it,2021-06-05,Amministrazione,"€ 1.900,00"
+Alan,Turing,stipendio.nonvalido@example.it,2022-10-12,Amministrazione,non disponibile
+Katherine,Johnson,katherine.johnson@example.it,31/13/2020,Amministrazione,"€ 2.600,00"
+Margaret,Hamilton,linus.torvalds@example.it,2020-05-10,Amministrazione,"€ 3.100,00"
+Dorothy,Vaughan,dorothy.vaughan@example.it,2024-04-04,Reparto Sconosciuto,"€ 2.200,00"
+Mary,Jackson,,2024-05-14,Marketing,"€ 2.400,00"
