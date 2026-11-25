@@ -2,7 +2,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 import pandas as pd
-from sqlalchemy import Date, Integer, Numeric, String, create_engine
+from sqlalchemy import bindparam, create_engine, inspect, text
 
 from gestionale import get_connessione
 
@@ -10,7 +10,7 @@ from gestionale import get_connessione
 ROOT_PROGETTO = Path(__file__).resolve().parents[1]
 FILE_INPUT = ROOT_PROGETTO / "data" / "dipendenti_nuovi_sporchi.csv"
 FILE_SCARTI = ROOT_PROGETTO / "data" / "dipendenti_scartati.csv"
-TABELLA_PULITA = "dipendenti_puliti"
+TABELLA_DIPENDENTI = "dipendente"
 COLONNE_INPUT = [
     "nome",
     "cognome",
@@ -124,7 +124,6 @@ def transform(dati) :
     )
     dati["stipendio"] = stipendi
     dati["data_assunzione"] = date_parse
-    dati["id_reparto"] = pd.to_numeric(dati["id_reparto"], errors="coerce")
 
     motivi_scarto = [[] for _ in range(len(dati))]
 
@@ -147,10 +146,6 @@ def transform(dati) :
         dati["stipendio"].isna(),
         "stipendio mancante o non valido",
     )
-    aggiungi_motivo(
-        dati["id_reparto"].isna(),
-        "id reparto mancante o non valido",
-    )
 
     da_scartare = pd.Series([bool(motivi) for motivi in motivi_scarto], index=dati.index)
     righe_scartate = dati_originali.loc[da_scartare].copy()
@@ -162,8 +157,9 @@ def transform(dati) :
     indici_caricabili = da_scartare[~da_scartare].index
     dati_puliti = dati.loc[indici_caricabili].copy()
     dati_puliti["data_assunzione"] = dati_puliti["data_assunzione"].dt.date
-    dati_puliti["id_reparto"] = dati_puliti["id_reparto"].astype("int64")
-    dati_puliti = dati_puliti.drop(columns="riga_csv").reset_index(drop=True)
+    dati_puliti = dati_puliti.drop(
+        columns=["riga_csv", "id_reparto"]
+    ).reset_index(drop=True)
 
     print("\n--- DataFrame pulito pronto per il caricamento ---")
     print(dati_puliti)
@@ -175,22 +171,61 @@ def load(dati_puliti, engine) :
     if dati_puliti.empty :
         raise ValueError("Non ci sono righe valide da caricare nel database.")
 
-    numero_caricati = dati_puliti.to_sql(
-        TABELLA_PULITA,
-        con=engine,
-        if_exists="replace",
-        index=False,
-        dtype={
-            "nome": String(100),
-            "cognome": String(100),
-            "email": String(150),
-            "data_assunzione": Date(),
-            "stipendio": Numeric(10, 2),
-            "reparto": String(100),
-            "id_reparto": Integer(),
-        },
-    )
-    return numero_caricati
+    with engine.begin() as connessione:
+        schema = inspect(connessione)
+        if not schema.has_table("dipartimento") or not schema.has_table(TABELLA_DIPENDENTI):
+            raise RuntimeError(
+                "Le tabelle dipartimento e dipendente non esistono. "
+                "Inizializza il database con sql\\create_tables.sql."
+            )
+
+        reparti = connessione.execute(
+            text("SELECT id, nome FROM dipartimento ORDER BY id")
+        ).all()
+        id_per_reparto = {}
+        for id_reparto, nome_reparto in reparti:
+            id_per_reparto.setdefault(nome_reparto.strip().casefold(), id_reparto)
+
+        reparti_csv = (
+            dati_puliti["reparto"]
+            .astype("string")
+            .str.strip()
+            .str.casefold()
+            .replace({"hr": "risorse umane"})
+        )
+        reparti_mancanti = sorted(set(reparti_csv) - set(id_per_reparto))
+        if reparti_mancanti:
+            raise ValueError(
+                "Reparti non presenti nella tabella dipartimento: "
+                f"{', '.join(reparti_mancanti)}. "
+                "Esegui sql\\create_tables.sql per aggiornare i reparti."
+            )
+
+        dati_da_caricare = dati_puliti.drop(columns="reparto").copy()
+        dati_da_caricare["id_dipartimento"] = reparti_csv.map(id_per_reparto)
+
+        email_esistenti = set(
+            connessione.execute(
+                text(
+                    "SELECT email FROM dipendente "
+                    "WHERE email IN :emails"
+                ).bindparams(bindparam("emails", expanding=True)),
+                {"emails": dati_da_caricare["email"].tolist()},
+            ).scalars()
+        )
+        gia_presenti = dati_da_caricare["email"].isin(email_esistenti)
+        nuovi_dipendenti = dati_da_caricare.loc[~gia_presenti]
+
+        if nuovi_dipendenti.empty:
+            return 0, int(gia_presenti.sum())
+
+        numero_caricati = nuovi_dipendenti.to_sql(
+            TABELLA_DIPENDENTI,
+            con=connessione,
+            if_exists="append",
+            index=False,
+        )
+        return int(numero_caricati or 0), int(gia_presenti.sum())
 
 
 def main() :
@@ -207,12 +242,9 @@ def main() :
         print(f"Righe lette: {len(dati_originali)}")
         print(f"Righe valide: {len(dati_puliti)}")
         print(f"Righe scartate: {len(righe_scartate)} ({FILE_SCARTI})")
-        print(
-            f"La tabella '{TABELLA_PULITA}' in PostgreSQL viene ricreata "
-            "a ogni esecuzione."
-        )
-        numero_caricati = load(dati_puliti, engine)
+        numero_caricati, gia_presenti = load(dati_puliti, engine)
         print(f"Righe caricate in PostgreSQL: {numero_caricati}")
+        print(f"Righe già presenti (email): {gia_presenti}")
     finally :
         engine.dispose()
 

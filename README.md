@@ -36,7 +36,7 @@ Applicazione didattica per gestire dipendenti, analizzare i dati con Pandas e pu
    ```powershell
    jupyter notebook notebooks\analisi_dipendenti.ipynb
    ```
-   Selezionare come kernel l'ambiente Python in cui sono state installate le dipendenze, poi eseguire le celle.
+   Il notebook legge i fogli `Dipendente` e `Reparto` di `dataset_dipendenti_dipartimenti.xlsx`, esporta il foglio dipendenti in CSV e mostra pulizia e imputazione. Selezionare come kernel l'ambiente `.venv` del progetto, dove è disponibile `openpyxl`, poi eseguire le celle.
 
 6. Per eseguire la pipeline ETL sui nuovi dipendenti:
    ```powershell
@@ -61,7 +61,7 @@ Il database PostgreSQL è il riferimento per il gestionale. Al primo avvio, se l
 
 ## Pipeline ETL (giorno 7)
 
-`src\etl.py` genera `data\dipendenti_nuovi_sporchi.csv` con dati di esempio se il file non esiste, poi lo legge e pulisce con Pandas: elimina duplicati, converte date e stipendi, e scarta le righe con email o data assenti/non valide. Le righe scartate, con il motivo, vengono salvate in `data\dipendenti_scartati.csv`. I record validi vengono caricati con `pandas.to_sql()` nella tabella separata `dipendenti_puliti` del database `academy`; questa tabella viene ricreata a ogni esecuzione e non modifica le tabelle `dipendente` e `dipartimento` del gestionale.
+`src\etl.py` genera `data\dipendenti_nuovi_sporchi.csv` con dati di esempio se il file non esiste, poi lo legge e pulisce con Pandas: elimina duplicati, converte date e stipendi, e scarta le righe con email o data assenti/non valide. Le righe scartate, con il motivo, vengono salvate in `data\dipendenti_scartati.csv`. I record validi vengono caricati con `pandas.to_sql()` nella tabella relazionale `dipendente` del database `academy`; l'ID viene generato dal database, `HR` viene associato a `Risorse Umane` e il reparto `Finance` è incluso nel seed SQL. Le email già presenti vengono saltate, così una seconda esecuzione non duplica i dipendenti. Prima di eseguire l'ETL, inizializzare o aggiornare il database con `sql\create_tables.sql`.
 
 # ProjectWork
 Project work didattico: gestionale dipendenti con Python e PostgreSQL, in evoluzione verso analisi dati con Pandas/NumPy, pipeline ETL, visualizzazioni, machine learning e integrazione con AI generativa.

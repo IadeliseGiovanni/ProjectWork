@@ -1,0 +1,220 @@
+﻿id,nome,cognome,email,data_assunzione,stipendio,id_dipartimento,seniority,ruolo,sede
+1,Mario,Rossi,,01/01/2010,2500,1,Senior,Developer,Roma
+2,Giorgia,Esposito,,24/11/2011,2021,1,Mid,DevOps Engineer,Bologna
+3,Laura,Rizzo,,17/04/2014,1497,3,Junior,Tax Specialist,Roma
+4,Lorenzo,Rossi,,25/01/2016,2179,18,Mid,Product Owner,Bari
+5,Giuseppe,Romano,,03/02/2018,2060,14,Mid,Data Analyst,Napoli
+6,Sara,Esposito,,04/09/2022,1823,12,Junior,Quality Inspector,Napoli
+7,Nicola,Conti,,22/01/2010,250000,3,Mid,Auditor,Firenze
+8,Chiara,Rinaldi,,21/08/2016,1644,10,Junior,Customer Support,Bologna
+9,Silvia,Gallo,,22/12/2016,,6,Mid,Process Analyst,Firenze
+10,Giorgia,Ferrari,,21/05/2020,2186,6,Mid,Project Manager,Bologna
+11,Beatrice,Rizzo,,13/06/2009,1567,1,Junior,Legal Counsel,Firenze
+12,Marco,Ferrari,,21/07/2023,2285,7,Mid,Logistics Planner,Firenze
+13,Valentina,Bianchi,,13/10/2021,2932,9,Senior,Research Engineer,Bologna
+14,,Ricci,,21/03/2011,1890,5,LEAD,Key Account,Milano
+15,Luca,Caruso,,09/09/2022,3445,14,Lead,Machine Learning Engineer,Milano
+16,Federico,Galli,,06/07/2017,2607,1,Senior,Developer,Napoli
+17,Valentina,Rossi,,17/11/2017,1895,9,,Innovation Manager,Torino
+18,Lorenzo,Colombo,,01/08/2018,1756,5,Junior,Business Developer,Torino
+19,Francesca,Leone,,24/02/2010,1573,12,Junior,Quality Inspector,Bologna
+20,Simone,Ferrara,,09/03/2025,3734,3,,Financial Controller,Torino
+21,Martina,Galli,,17/08/2019,2754,3,Senior,Data Scientist,Bologna
+22,Valentina,Esposito,,19/04/2025,2560,8,Senior,Corporate Lawyer,Milano
+23,Chiara,Rossi,,03/06/2009,1913,3,Junior,Accountant,Bologna
+24,Martina,Ricci,,19/12/2012,2226,9,Mid,Innovation Manager,Padova
+25,Alessia,Costa,,14/11/2011,"1950,50",8,Mid,Compliance Officer,Bari
+26,,De Luca,,11/12/2020,1481,14,Junior,Data Analyst,Roma
+27,Giuseppe,Galli,,14/03/2022,2224,4,Mid,SEO Manager,Bologna
+28,Luca,Marino,,02/02/2025,3663,15,Lead,Facility Coordinator,Milano
+29,Giorgia,Rizzo,,,2158,1,Mid,Developer,Bologna
+30,Riccardo,Conti,,10/08/2016,1649,2,Junior,Recruiter,Bari
+31,Davide,Santoro,,19/01/2014,2101,18,Mid,Product Manager,Torino
+32,Antonio,Rizzo,,28/09/2023,1749,2,Junior,HR Business Partner,Roma
+33,Martina,Romano,,,1754,2,Junior,HR Specialist,Torino
+34,Chiara,Conti,,09/06/2024,1664,4,Junior,SEO Manager,Roma
+35,Sofia,Fontana,,11/08/2017,3317,11,Lead,Buyer,
+36,Nicola,Rinaldi,,17/04/2025,1487,3,Junior,Accountant,Padova
+37,Marco,Bianchi,,27/08/2013,2695,12,Senior,QA Engineer,Bologna
+38,,Santoro,,09/03/2011,3027,10,Senior,Client Success,
+39,Francesca,Martelli,,11/12/2014,2859,4,Senior,SEO Manager,Napoli
+40,Sofia,Fontana,,21/02/2009,3013,9,Senior,Innovation Manager,Padova
+41,Davide,Ferrara,,09/11/2012,2944,9,Senior,Research Engineer,Roma
+42,Luca,Mariani,,2020/11/01,1488,15,,Maintenance Technician,Roma
+43,Silvia,Gallo,,26/06/2017,1971,18,Mid,Product Owner,Bari
+44,Riccardo,Russo,,20/07/2025,1631,12,Junior,QA Engineer,Bologna
+45,Antonio,Bianchi,,11/12/2013,3262,8,Lead,Corporate Lawyer,Torino
+46,Giuseppe,Leone,,28/07/2011,2631,14,Senior,Machine Learning Engineer,Bologna
+47,Luigi,Galli,,08/04/2017,3429,16,Lead,PR Specialist,Bologna
+48,Mario,Fontana,,12/05/2010,2992,7,Senior,Warehouse Coordinator,Firenze
+49,Giorgia,Giordano,,19/03/2016,1509,13,Junior,CISO Assistant,Firenze
+50,Marco,Russo,,12-04-2021,2773,4,Senior,Brand Manager,Firenze
+51,Laura,Lombardi,,22/09/2024,3250,7,Lead,Warehouse Coordinator,Roma
+52,Antonio,Mariani,,11/10/2018,1935,7,Junior,Warehouse Coordinator,Bari
+53,Stefano,Galli,,10/12/2020,3417,4,Lead,Social Media Manager,Napoli
+54,Federico,Bianchi,,18/07/2017,2265,7,,Warehouse Coordinator,Bari
+55,Silvia,Rossi,,15/08/2018,3652,10,Lead,Team Leader Support,Bologna
+56,Valentina,Fontana,,17/05/2010,2287,7,Mid,Logistics Planner,Padova
+57,Stefano,Barbieri,,01/03/2014,2665,11,MID ,Buyer,Bologna
+58,Luigi,Ricci,,23/12/2014,3703,16,Lead,PR Specialist,Padova
+59,Sara,Costa,,08/07/2011,1907,13,Junior,Cybersecurity Analyst,Torino
+60,Luca,Caruso,,05/08/2011,2419,17,Mid,L&D Specialist,Roma
+61,Giuseppe,Mancini,,06/08/2025,3675,17,Lead,L&D Specialist,Padova
+62,Antonio,Galli,,16/09/2016,2380,16,Mid,Press Officer,Napoli
+63,Giorgia,Ricci,,,2670,9,JR,Lab Specialist,Milano
+64,Laura,Rizzo,,07/12/2012,,3,Mid,Financial Controller,Torino
+65,,De Luca,,13/07/2014,3281,14,Lead,Data Analyst,Padova
+66,Laura,Rinaldi,,25/05/2019,1932,1,Junior,IT Support,Padova
+67,Sara,Galli,,16/07/2016,3362,14,Lead,Machine Learning Engineer,Bologna
+68,Mario,Conti,,20/03/2022,2380,11,Mid,Procurement Specialist,Bari
+69,Federico,Rossi,,28/03/2021,1779,13,Junior,CISO Assistant,Roma
+70,Valentina,Romano,,,2658,2,Senior,HR Business Partner,Bari
+71,Roberta,Martelli,,01/08/2010,2977,13,Senior,Security Engineer,Bari
+72,Antonio,Rizzo,,08/01/2009,1849,2,Junior,HR Business Partner,Bologna
+73,Sofia,Ferrara,,07/10/2011,2192,1,Mid,System Administrator,Bologna
+74,Valentina,Santoro,,04/05/2013,1848,9,seniro,Lab Specialist,Torino
+75,Alessia,Rossi,,19/02/2014,3732,10,Lead,Client Success,Bari
+76,,Ferrara,,18/06/2009,,8,Junior,Corporate Lawyer,Napoli
+77,Davide,Fontana,,04/08/2021,1884,12,Junior,QA Engineer,Firenze
+78,Davide,Gallo,,09/11/2024,,15,Mid,Facility Coordinator,Bari
+79,Lorenzo,Caruso,,28/06/2016,,18,Lead,Product Manager,Padova
+80,Chiara,Ferrara,,20/10/2022,-1900,3,Mid,Auditor,Padova
+81,Stefano,Conti,,12/04/2023,2643,11,Senior,Buyer,Padova
+82,Giuseppe,Marino,,N/D,1714,11,Junior,Vendor Manager,
+83,Antonio,De Luca,,,3479,16,Lead,PR Specialist,
+84,Chiara,Conti,,14/06/2024,3533,8,Lead,Compliance Officer,Firenze
+85,Antonio,Rizzo,,2018-05-14,2706,11,Senior,Vendor Manager,Padova
+86,Antonio,Colombo,,24/05/2023,2060,11,Mid,Buyer,Torino
+87,Alessia,Rinaldi,,06/06/2015,2101,17,Mid,L&D Specialist,Milano
+88,Elena,Rossi,,10/09/2009,1948,18,Junior,Product Owner,Napoli
+89,Beatrice,Bianchi,,11/08/2023,2790,16,,PR Specialist,Roma
+90,Luca,Russo,,19/02/2023,1655,9,Junior,Lab Specialist,
+91,Giorgia,Fontana,,18/02/2015,2593,2,Senior,Recruiter,Torino
+92,Roberta,De Luca,,28/05/2022,3715,8,junior,Legal Counsel,Bari
+93,Alessia,De Luca,,07/11/2014,1935,10,Junior,Client Success,Roma
+94,Marco,Fontana,,01/03/2010,2232,3,Mid,Financial Controller,Bologna
+95,Davide,Mancini,,28/12/2017,2097,16,Mid,Press Officer,Roma
+96,Valentina,Ferrari,,21/04/2025,3308,8,Lead,Compliance Officer,
+97,Alessandro,Leone,,24/10/2017,1534,9,Junior,Research Engineer,Milano
+98,Silvia,Lombardi,,13/12/2017,3602,10,Lead,Team Leader Support,Milano
+99,Marco,Giordano,,24/07/2009,1756,18,Junior,Product Manager,Padova
+100,Matteo,Moretti,,27/11/2008,2442,9,Mid,Research Engineer,Milano
+101,Marco,Lombardi,,19/03/2016,3719,2,Lead,Recruiter,Padova
+102,Davide,Barbieri,,22/06/2018,,16,Senior,PR Specialist,Padova
+103,Francesca,Galli,,02/09/2020,3397,6,Lead,Process Analyst,Bari
+104,Valentina,Ferrari,,27/09/2020,1946,11,Junior,Vendor Manager,
+105,Mario,Fontana,,20/06/2024,,18,Junior,Product Manager,Bari
+106,Roberta,Costa,,15/05/2012,2831,15,Senior,Facility Coordinator,Bologna
+107,Laura,Santoro,,18/05/2013,2313,16,Mid,PR Specialist,Roma
+108,Mario,Rizzo,,27/11/2011,1686,14,,Data Scientist,Bologna
+109,Alessandro,Costa,,08/08/2023,3677,10,Lead,Client Success,Napoli
+110,Valentina,Rizzo,,25/05/2010,2392,5,Mid,Key Account,Bologna
+111,Giuseppe,Galli,,19/10/2017,1594,14,Junior,Data Analyst,Napoli
+112,Stefano,Costa,,13/09/2025,2720,5,Senior,Key Account,Padova
+113,Valentina,Leone,,11/01/2021,3369,11,Lead,Buyer,Bologna
+114,Antonio,Costa,,17/03/2009,3743,13,,Security Engineer,Torino
+115,Alessia,Bruno,,28/07/2012,3257,4,Lead,Brand Manager,Milano
+116,Giorgia,Bianchi,,03/11/2020,2869,3,Senior,Tax Specialist,Napoli
+117,,Bruno,,20/01/2025,3696,18,Lead,Product Manager,Firenze
+118,Giulia,Ricci,,23/11/2011,3750,10,,Customer Support,Milano
+119,Riccardo,Esposito,,10/01/2018,1473,15,senior,Facility Coordinator,Napoli
+120,Andrea,Gallo,,06/03/2013,3539,14,,Data Scientist,Bologna
+121,Giulia,Moretti,,,1850 EUR,13,Lead,CISO Assistant,Bologna
+122,Giorgia,Marino,,18/11/2017,3711,15,Lead,Maintenance Technician,napoli
+123,Luca,Ferrari,,28/08/2016,3603,15,Lead,Maintenance Technician,Napoli
+124,Elena,Colombo,,10/10/2019,2145,13,Mid,Security Engineer,Milano
+125,Beatrice,Greco,,24/10/2009,,1,,IT Support,Napoli
+126,Simone,Ferrara,,09/10/2014,2275,10,Mid,Customer Support,Firenze
+127,Stefano,Rinaldi,,19/01/2022,2953,5,Senior,Account Executive,Roma
+128,Andrea,Mariani,,07/03/2021,2932,5,Senior,Account Executive,roma
+129,Alessandro,Caruso,,10 Gen 2017,duemila,18,Mid,Product Manager,Napoli
+130,Riccardo,Bruno,,24/11/2015,2336,4,Mid,Brand Manager,Milano
+131,Stefano,Conti,,04/09/2016,0,18,Lead,Product Manager,Milano
+132,Valentina,Gallo,,01/08/2015,2605,9,Senior,Innovation Manager,Bari
+133,Lorenzo,Martelli,,,2.400 €,18,Junior,Product Manager,Bologna
+134,Giorgia,De Luca,,04/02/2023,1605,4,Junior,SEO Manager,Roma
+135,Chiara,Martelli,,19/07/2025,3439,18,Lead,Product Owner,Bari
+136,Antonio,Mariani,,02/05/2021,3565,5,Lead,Key Account,Milano
+137,Beatrice,Gallo,,22/02/2019,2387,7,Mid,Warehouse Coordinator,Padova
+138,Andrea,Rizzo,,03/08/2011,2647,12,Senior,QA Engineer,Bari
+139,Stefano,Colombo,,27/02/2014,2014,1,Mid,Developer,Firenze
+140,Roberta,Rizzo,,01/10/2012,2118,7,Mid,Logistics Planner,Bologna
+141,Marco,Galli,,01/03/2008,,5,Mid,Sales Manager,Napoli
+142,Andrea,Caruso,,05/01/2016,1539,8,Junior,Legal Counsel,Firenze
+143,Antonio,De Luca,,19/09/2019,3479,17,Lead,Corporate Trainer,Milano
+144,Francesca,Mancini,,16/01/2008,2784,17,Senior,Corporate Trainer,Roma
+145,Riccardo,Conti,,,3614,14,Lead,Machine Learning Engineer,Milano
+146,Matteo,Moretti,,11/12/2025,2869,5,Senior,Account Executive,Torino
+147,Sara,Moretti,,21/11/2011,3300,17,Lead,L&D Specialist,Padova
+148,Laura,Rinaldi,,11/07/2015,3704,18,Lead,Product Owner,Bari
+149,Silvia,Mancini,,15/13/2020,2768,13,Senior,Security Engineer,Milano
+150,Andrea,Bianchi,,24/02/2021,1497,16,Junior,PR Specialist,Milano
+151,Antonio,Gallo,,25/11/2019,1660,5,Sr.,Account Executive,Firenze
+152,Davide,Galli,,05/04/2024,2603,2,Senior,HR Business Partner,Napoli
+153,Stefano,Costa,,08/10/2016,2608,8,Senior,Corporate Lawyer,Firenze
+154,Giuseppe,De Luca,,25/12/2016,1542,18,Junior,Product Owner,MILANO 
+155,Elena,Leone,,22/10/2012,2395,11,Mid,Vendor Manager,Roma
+156,Sara,Ferrari,,11/08/2021,2142,5,Mid,Account Executive,Milano
+157,Luca,Gallo,,06/03/2009,1902,10,,Client Success,Firenze
+158,Roberta,Moretti,,20/08/2021,3588,2,Lead,HR Specialist,Napoli
+159,Valentina,De Luca,,22/05/2011,2770,9,Senior,Research Engineer,Milano
+160,Stefano,Lombardi,,07/01/2009,,16,Mid,Press Officer,Roma
+161,Elena,Colombo,,24/08/2008,2611,5,Senior,Business Developer,Napoli
+162,Davide,Romano,,02/12/2020,,5,Senior,Key Account,Bologna
+163,Davide,Rossi,,21/12/2020,3543,15,Lead,Facility Coordinator,Firenze
+164,Davide,Greco,,12/12/2022,2637,4,Senior,Brand Manager,Roma
+165,Giulia,De Luca,,28/07/2010,,4,Lead,SEO Manager,Bari
+166,Elena,Mariani,,04/11/2024,,11,Mid,Buyer,Firenze
+167,Martina,Giordano,,09/03/2011,2070,7,Mid,Warehouse Coordinator,Firenze
+168,Sofia,Romano,,19/11/2022,3487,5,Lead,Account Executive,Torino
+169,Giorgia,Barbieri,,15/08/2010,2175,11,Mid,Procurement Specialist,mliano
+170,Giorgia,Greco,,15/05/2010,2809,9,Senior,Innovation Manager,Roma
+171,Valentina,Russo,,20/10/2010,1780,2,Junior,HR Business Partner,Napoli
+172,Martina,Conti,,05/09/2023,2114,15,Mid,Facility Coordinator,Padova
+173,Luigi,Mancini,,15/12/2015,1970,4,Mid,Social Media Manager,Milano
+174,Valentina,Giordano,,14/07/2017,3019,17,Senior,Corporate Trainer,Bologna
+175,Roberta,Bruno,,13/11/2025,2598,2,Senior,HR Business Partner,Milano
+176,Elena,Marino,,21/05/2019,2419,5,Mid,Business Developer,Milano
+177,Beatrice,Fontana,,26/11/2020,,13,Senior,Cybersecurity Analyst,Milano
+178,Matteo,Ferrara,,06/05/2019,2559,5,,Account Executive,Bari
+179,Sofia,Bruno,,28/05/2010,2029,16,Mid,PR Specialist,Bologna
+180,Giuseppe,Esposito,,06/03/2020,2255,17,Mid,Corporate Trainer,Firenze
+181,Luca,Ferrara,,24/11/2019,1660,6,Junior,Project Manager,Padova
+182,Chiara,Mancini,,26/05/2015,2223,10,Mid,Client Success,Padova
+183,Giuseppe,Costa,,17/07/2017,3643,7,Lead,Warehouse Coordinator,Padova
+184,Martina,De Luca,,18/06/2023,2576,6,Senior,Operations Manager,Torino
+185,Nicola,Esposito,,15/05/2013,1840,17,Junior,Corporate Trainer,
+186,Laura,Giordano,,03.09.2019,2368,5,Mid,Key Account,Milano
+187,Davide,Russo,,08/06/2010,2147,13,Mid,CISO Assistant,Firenze
+188,Mario,Bruno,,23/08/2017,1969,4,Mid,Social Media Manager,Torino
+189,Silvia,Bianchi,,27/04/2016,1459,16,Junior,Press Officer,
+190,Alessandro,Rizzo,,02/02/2017,2671,17,Senior,L&D Specialist,Milano
+191,Chiara,De Luca,,21/01/2025,3555,15,Lead,Facility Coordinator,Milano
+192,Martina,Lombardi,,12/10/2008,2769,8,Senior,Legal Counsel,Torino
+193,Chiara,Lombardi,,17/09/2024,2584,14,Senior,Data Scientist,Milano
+194,Giuseppe,Giordano,,09/06/2020,3272,18,Lead,Product Owner,Bari
+195,Antonio,Rossi,,24/10/2011,2325,12,Mid,QA Engineer,Firenze
+196,Roberta,Bruno,,15/11/2013,2966,5,Senior,Account Executive,
+197,Beatrice,Costa,,31/02/2022,3268,6,Lead,Operations Manager,Milano
+198,Giuseppe,Colombo,,09/08/2025,3667,2,Lead,HR Business Partner,Napoli
+199,Luigi,Rinaldi,,04/05/2018,1893,7,Junior,Warehouse Coordinator,Firenze
+200,Giuseppe,Gallo,,23/08/2013,3423,14,Lead,Data Analyst,Padova
+201,Simone,Gallo,,27/10/2021,3290,17,Lead,L&D Specialist,Milano
+202,Luca,Rizzo,,15/05/2017,1617,10,Junior,Team Leader Support,Milano
+203,Lorenzo,Santoro,,28/12/2009,2778,14,Senior,Data Scientist,Padova
+204,Nicola,Gallo,,17/06/2020,1793,14,Junior,Data Analyst,Roma
+205,Giuseppe,Mariani,,08/02/2012,3267,6,Lead,Operations Manager,Torino
+206,Roberta,Barbieri,,15/11/2012,1759,12,Junior,Quality Inspector,Bari
+207,Andrea,Gallo,,09/11/2018,2753,15,Senior,Facility Coordinator,Torino
+208,Chiara,Esposito,,09/02/2025,,1,Lead,System Administrator,Padova
+209,Roberta,Marino,,28/03/2011,3352,15,Lead,Facility Coordinator,Napoli
+210,Giulia,Mancini,,12/11/2018,1864,6,Junior,Project Manager,Padova
+211,Beatrice,Ferrari,,17/06/2013,2314,18,Mid,Product Manager,Napoli
+212,Chiara,Esposito,,19/09/2019,3263,7,Lead,Supply Chain Analyst,Bologna
+213,Andrea,Mancini,,24/12/2020,1608,18,Junior,Product Owner,Milano
+214,Simone,Giordano,,03/11/2018,2447,14,Mid,Data Analyst,Milano
+215,Valentina,Mancini,,17/07/2012,2343,17,Mid,L&D Specialist,Torino
+216,Nicola,Galli,,23/06/2013,2634,2,Senior,HR Specialist,Torino
+217,Chiara,Gallo,,05/05/2025,2650,17,Senior,L&D Specialist,Torino 
+218,Giorgia,Greco,,02/10/2018,2037,18,Mid,Product Owner,Torino
+219,Silvia,Galli,,14/10/2014,2883,1,Senior,Developer,Roma

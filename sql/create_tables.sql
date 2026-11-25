@@ -23,7 +23,8 @@ FROM (VALUES
     ('Amministrazione', 'Milano'),
     ('Marketing', 'Roma'),
     ('IT', 'Milano'),
-    ('Risorse Umane', 'Torino')
+    ('Risorse Umane', 'Torino'),
+    ('Finance', 'Milano')
 ) AS dati(nome, sede)
 WHERE NOT EXISTS (
     SELECT 1
