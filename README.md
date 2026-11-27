@@ -58,6 +58,7 @@ Il gestionale usa le tabelle PostgreSQL `dipendente` e `dipartimento`; il CSV in
 ## Flusso integrato CSV e PostgreSQL
 
 Il database PostgreSQL è il riferimento per il gestionale. Al primo avvio, se la tabella `dipendente` è vuota, i dipendenti del CSV vengono importati nel database; se contiene già dati, il CSV viene aggiornato come copia dei dati del database. Aggiunta, modifica e aumento degli stipendi aggiornano entrambi. La modifica si seleziona tramite ID.
+Dal menu del gestionale è disponibile anche l'opzione `9` per eseguire la pipeline ETL sui nuovi dipendenti e risincronizzare subito il CSV in memoria.
 
 ## Pipeline ETL (giorno 7)
 

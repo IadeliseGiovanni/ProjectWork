@@ -228,7 +228,7 @@ def load(dati_puliti, engine) :
         return int(numero_caricati or 0), int(gia_presenti.sum())
 
 
-def main() :
+def esegui_pipeline() :
     genera_csv_sporco()
     dati_originali = extract()
     engine = create_engine(
@@ -247,6 +247,10 @@ def main() :
         print(f"Righe già presenti (email): {gia_presenti}")
     finally :
         engine.dispose()
+
+
+def main() :
+    esegui_pipeline()
 
 
 if __name__ == "__main__" :

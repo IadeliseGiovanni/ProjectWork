@@ -5,6 +5,8 @@ import psycopg2
 from psycopg2 import Error
 from pathlib import Path
 
+from sqlalchemy.exc import SQLAlchemyError
+
 
 ROOT_PROGETTO = Path(__file__).resolve().parents[1]
 FILE_CSV = str(ROOT_PROGETTO / "data" / "dipendenti.csv")
@@ -548,6 +550,7 @@ def menu() :
         print("6. Cerca dipendenti per reparto o sede con JOIN")
         print("7. Calcola media stipendi per reparto")
         print("8. Aumenta stipendio dipendenti assunti nel 2020 (aggiorna anche il CSV)")
+        print("9. Esegui pipeline ETL sui nuovi dipendenti")
         print("0. Esci")
 
         scelta = input("\nScegli un'opzione: ").strip()
@@ -568,6 +571,21 @@ def menu() :
             media_stipendi_per_reparto_db()
         elif scelta == "8" :
             aggiorna_stipendio_assunti_2020_db(dipendenti)
+        elif scelta == "9" :
+            try :
+                from etl import esegui_pipeline
+
+                esegui_pipeline()
+                dipendenti[:] = sincronizza_csv_e_database()
+            except (
+                Error,
+                OSError,
+                csv.Error,
+                ValueError,
+                RuntimeError,
+                SQLAlchemyError,
+            ) as e :
+                print(f"Errore durante la pipeline ETL: {e}")
         elif scelta == "0" :
             print("Uscita dal Project Work.")
             break
