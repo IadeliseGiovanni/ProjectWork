@@ -1,7 +1,39 @@
 id,nome,cognome,email,data_assunzione,reparto,stipendio
-,Marco,Rossi,marco.rossi@example.it,,Amministrazione,2100.00
-,Giulia,Bianchi,giulia.bianchi@example.it,,Marketing,2350.00
-,Luca,Ferretti,luca.ferretti@example.it,,IT,2800.00
-,Sara,Conti,sara.conti@example.it,,Risorse Umane,2250.00
-,Davide,Rinaldi,davide.rinaldi@example.it,,IT,2600.00
-,Elena,Romano,elena.romano@example.it,,Marketing,2450.00
+11,Fabio,Conti,fabio.conti@azienda.it,,Amministrazione,2205.0
+9,Daniele,De Luca,daniele.deluca@azienda.it,2022-10-28,Amministrazione,2782.5
+1,Matteo,Esposito,matteo.esposito@azienda.it,2024-02-12,Amministrazione,2415.0
+15,Katherine,Johnson,katherine.johnson@example.it,,Amministrazione,2600.0
+12,Ada,Lovelace,ada.lovelace@example.it,2024-01-15,Amministrazione,2100.0
+4,Martina,Romano,martina.romano@azienda.it,2022-07-19,Amministrazione,2887.5
+20,Marco,Rossi,marco.rossi@example.it,2020-03-15,Amministrazione,2100.0
+32,Alessandro,Bruno,alessandro.bruno@email.it,2019-10-30,Finance,42600.0
+35,Simone,Moretti,simone.moretti@email.it,2021-05-17,Finance,39200.0
+39,Stefano,Pellegrini,stefano.pellegrini@email.it,2022-09-14,Finance,37600.0
+43,Tommaso,Sanna,tommaso.sanna@email.it,2018-12-10,Finance,48000.0
+34,Andrea,Costa,andrea.costa@email.it,2020-02-29,IT,36400.0
+41,Nicola,Ferrara,nicola.ferrara@email.it,2021-07-01,IT,35700.0
+29,Luca,Ferrari,luca.ferrari@email.it,2018-01-25,IT,29800.0
+31,Davide,Marino,davide.marino@email.it,2023-02-01,IT,27900.0
+37,Paolo,Rinaldi,paolo.rinaldi@email.it,2023-03-11,IT,28300.0
+26,Marco,Rossi,marco.rossi@email.it,2021-03-12,IT,32500.0
+7,Simone,Bruno,simone.bruno@azienda.it,2021-05-14,Logistica,3360.0
+3,Antonio,Esposito,antonio.esposito@azienda.it,2025-02-01,Logistica,2310.0
+36,Marta,Barbieri,marta.barbieri@email.it,2020-01-18,Marketing,30500.0
+21,Giulia,Bianchi,giulia.bianchi@example.it,2021-06-01,Marketing,2350.0
+30,Elena,De Luca,elena.deluca@email.it,2021-12-01,Marketing,33200.0
+33,Francesca,Gallo,francesca.gallo@email.it,2021-04-14,Marketing,31000.0
+8,Giorgia,Gallo,giorgia.gallo@azienda.it,2024-06-03,Marketing,2079.0
+44,Irene,Mancini,irene.mancini@email.it,2020-10-10,Marketing,33900.0
+5,Lorenzo,Ricci,lorenzo.ricci@azienda.it,2024-09-10,Marketing,2205.0
+28,Anna,Romano,anna.romano@email.it,2022-11-03,Marketing,35000.0
+25,Elena,Romano,elena.romano@example.it,2022-02-14,Marketing,2450.0
+40,Roberta,Serra,roberta.serra@email.it,2020-11-03,Marketing,32900.0
+13,Linus,Torvalds,linus.torvalds@example.it,2023-02-20,Marketing,2350.5
+27,Laura,Bianchi,laura.bianchi@email.it,2020-07-15,Risorse Umane,28750.0
+23,Sara,Conti,sara.conti@example.it,2019-09-10,Risorse Umane,2250.0
+2,Federica,Esposito,federica.esposito@azienda.it,2023-11-05,Risorse Umane,2625.0
+6,Valentina,Greco,valentina.greco@azienda.it,2023-01-25,Risorse Umane,2572.5
+14,Grace,Hopper,grace.hopper@example.it,2022-03-01,Risorse Umane,2800.0
+38,Giulia,Leone,giulia.leone@email.it,2019-12-05,Risorse Umane,44100.0
+10,Alessia,Marino,alessia.marino@azienda.it,2025-03-10,Risorse Umane,2260.13
+42,Ilaria,Piras,ilaria.piras@email.it,2022-01-20,Risorse Umane,29400.0

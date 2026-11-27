@@ -29,7 +29,7 @@ Applicazione didattica per gestire dipendenti, analizzare i dati con Pandas e pu
 
 4. Avviare l'applicazione:
    ```powershell
-   python src\gestionale.py
+   python src\main.py
    ```
 
 5. Per eseguire l'analisi Pandas in Jupyter:
@@ -45,13 +45,16 @@ Applicazione didattica per gestire dipendenti, analizzare i dati con Pandas e pu
 
 ## Configurazione database
 
-I parametri di connessione PostgreSQL sono definiti nella funzione `get_connessione()` in `src\gestionale.py`:
+Le impostazioni del progetto sono in `settings.csv` nella cartella principale. Il file deve avere le otto colonne previste e una sola riga; `DB_CONNECTION_URL` indica l'host e la porta nel formato `localhost:5432`. I percorsi di input e output sono relativi alla cartella principale del progetto se non sono assoluti.
 
-- Host: `localhost`
-- Database: `academy`
-- Utente: `postgres`
-- Password: `postgres`
-- Porta: `5432`
+La password non è salvata nel CSV: il campo `DB_PASSWORD` contiene `${DB_PASSWORD}` e il programma legge la password dalla variabile d'ambiente omonima. In PowerShell, impostarla prima di avviare il gestionale o l'ETL:
+
+```powershell
+$env:DB_PASSWORD = "la_tua_password"
+python src\main.py
+```
+
+Il database configurato è `academy` e l'utente predefinito è `postgres`; host, porta, file ETL e percorsi si possono cambiare in `settings.csv`.
 
 Il gestionale usa le tabelle PostgreSQL `dipendente` e `dipartimento`; il CSV in `data\dipendenti.csv` viene mantenuto sincronizzato come copia dei dati.
 
@@ -62,7 +65,7 @@ Dal menu del gestionale è disponibile anche l'opzione `9` per eseguire la pipel
 
 ## Pipeline ETL (giorno 7)
 
-`src\etl.py` genera `data\dipendenti_nuovi_sporchi.csv` con dati di esempio se il file non esiste, poi lo legge e pulisce con Pandas: elimina duplicati, converte date e stipendi, e scarta le righe con email o data assenti/non valide. Le righe scartate, con il motivo, vengono salvate in `data\dipendenti_scartati.csv`. I record validi vengono caricati con `pandas.to_sql()` nella tabella relazionale `dipendente` del database `academy`; l'ID viene generato dal database, `HR` viene associato a `Risorse Umane` e il reparto `Finance` è incluso nel seed SQL. Le email già presenti vengono saltate, così una seconda esecuzione non duplica i dipendenti. Prima di eseguire l'ETL, inizializzare o aggiornare il database con `sql\create_tables.sql`.
+`src\etl.py` genera il file di input indicato in `settings.csv` con dati di esempio se non esiste, poi lo legge e pulisce con Pandas: elimina duplicati, converte date e stipendi, e scarta le righe con email o data assenti/non valide. Le righe scartate, con il motivo, vengono salvate nel file di output configurato. I record validi vengono caricati con `pandas.to_sql()` nella tabella relazionale `dipendente`; l'ID viene generato dal database, `HR` viene associato a `Risorse Umane` e il reparto `Finance` è incluso nel seed SQL. Le email già presenti vengono saltate, così una seconda esecuzione non duplica i dipendenti. Prima di eseguire l'ETL, inizializzare o aggiornare il database con `sql\create_tables.sql`.
 
 # ProjectWork
 Project work didattico: gestionale dipendenti con Python e PostgreSQL, in evoluzione verso analisi dati con Pandas/NumPy, pipeline ETL, visualizzazioni, machine learning e integrazione con AI generativa.

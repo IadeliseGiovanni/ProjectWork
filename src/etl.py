@@ -1,15 +1,21 @@
 from decimal import Decimal, InvalidOperation
-from pathlib import Path
 
 import pandas as pd
 from sqlalchemy import bindparam, create_engine, inspect, text
 
+from configurazione import carica_impostazioni, percorso_configurato
 from gestionale import get_connessione
 
 
-ROOT_PROGETTO = Path(__file__).resolve().parents[1]
-FILE_INPUT = ROOT_PROGETTO / "data" / "dipendenti_nuovi_sporchi.csv"
-FILE_SCARTI = ROOT_PROGETTO / "data" / "dipendenti_scartati.csv"
+IMPOSTAZIONI = carica_impostazioni()
+FILE_INPUT = percorso_configurato(
+    IMPOSTAZIONI["INPUT_FILE_PATH"],
+    IMPOSTAZIONI["INPUT_FILE_NAME"],
+)
+FILE_SCARTI = percorso_configurato(
+    IMPOSTAZIONI["OUTPUT_FILE_PATH"],
+    IMPOSTAZIONI["OUTPUT_FILE_NAME"],
+)
 TABELLA_DIPENDENTI = "dipendente"
 COLONNE_INPUT = [
     "nome",
@@ -238,6 +244,7 @@ def esegui_pipeline() :
     )
     try :
         dati_puliti, righe_scartate = transform(dati_originali)
+        FILE_SCARTI.parent.mkdir(parents=True, exist_ok=True)
         righe_scartate.to_csv(FILE_SCARTI, index=False, encoding="utf-8")
         print(f"Righe lette: {len(dati_originali)}")
         print(f"Righe valide: {len(dati_puliti)}")

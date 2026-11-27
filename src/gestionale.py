@@ -7,6 +7,8 @@ from pathlib import Path
 
 from sqlalchemy.exc import SQLAlchemyError
 
+from configurazione import carica_impostazioni, credenziali_database
+
 
 ROOT_PROGETTO = Path(__file__).resolve().parents[1]
 FILE_CSV = str(ROOT_PROGETTO / "data" / "dipendenti.csv")
@@ -14,13 +16,8 @@ CAMPI_CSV = ["id", "nome", "cognome", "email", "data_assunzione", "reparto", "st
 
 
 def get_connessione() :
-    return psycopg2.connect(
-        host="localhost" ,
-        database="academy" ,
-        user="postgres" ,
-        password="postgres" ,
-        port="5432" ,
-    )
+    impostazioni = carica_impostazioni()
+    return psycopg2.connect(**credenziali_database(impostazioni))
 
 
 # --- PARTE CSV / MEMORIA ---
@@ -534,7 +531,7 @@ def aggiorna_stipendio_assunti_2020_db(dipendenti) :
 def menu() :
     try :
         dipendenti = sincronizza_csv_e_database()
-    except (Error, OSError, csv.Error, ValueError) as e :
+    except (Error, OSError, csv.Error, ValueError, RuntimeError) as e :
         print(f"Errore durante la sincronizzazione iniziale CSV/PostgreSQL: {e}")
         return
 
