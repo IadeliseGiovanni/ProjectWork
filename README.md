@@ -63,7 +63,7 @@ Il gestionale usa le tabelle PostgreSQL `dipendente` e `dipartimento`; il CSV in
 Il database PostgreSQL è il riferimento per il gestionale. Al primo avvio, se la tabella `dipendente` è vuota, i dipendenti del CSV vengono importati nel database; se contiene già dati, il CSV viene aggiornato come copia dei dati del database. Aggiunta, modifica e aumento degli stipendi aggiornano entrambi. La modifica si seleziona tramite ID.
 Dal menu del gestionale è disponibile anche l'opzione `9` per eseguire la pipeline ETL sui nuovi dipendenti e risincronizzare subito il CSV in memoria.
 
-## Pipeline ETL (giorno 7)
+## Pipeline ETL 
 
 `src\etl.py` genera il file di input indicato in `settings.csv` con dati di esempio se non esiste, poi lo legge e pulisce con Pandas: elimina duplicati, converte date e stipendi, e scarta le righe con email o data assenti/non valide. Le righe scartate, con il motivo, vengono salvate nel file di output configurato. I record validi vengono caricati con `pandas.to_sql()` nella tabella relazionale `dipendente`; l'ID viene generato dal database, `HR` viene associato a `Risorse Umane` e il reparto `Finance` è incluso nel seed SQL. Le email già presenti vengono saltate, così una seconda esecuzione non duplica i dipendenti. Prima di eseguire l'ETL, inizializzare o aggiornare il database con `sql\create_tables.sql`.
 
