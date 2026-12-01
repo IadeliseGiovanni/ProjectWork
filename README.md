@@ -38,7 +38,13 @@ Applicazione didattica per gestire dipendenti, analizzare i dati con Pandas e pu
    ```
    Il notebook legge i fogli `Dipendente` e `Reparto` di `dataset_dipendenti_dipartimenti.xlsx`, esporta il foglio dipendenti in CSV e mostra pulizia e imputazione. Selezionare come kernel l'ambiente `.venv` del progetto, dove è disponibile `openpyxl`, poi eseguire le celle.
 
-6. Per eseguire la pipeline ETL sui nuovi dipendenti:
+6. Per il laboratorio di Machine Learning sui dipendenti:
+   ```powershell
+   jupyter notebook notebooks\modello_ml_dipendenti.ipynb
+   ```
+   Il notebook legge da PostgreSQL reparto, data di assunzione e stipendio; costruisce le feature reparto/anzianità e addestra una Regressione Logistica. La mediana viene calcolata solo sugli stipendi del training set. Seleziona il kernel `.venv` e imposta `DB_PASSWORD` come descritto sotto. Le dipendenze, incluso `scikit-learn`, si installano con `pip install -r requirements.txt`.
+
+7. Per eseguire la pipeline ETL sui nuovi dipendenti:
    ```powershell
    python src\etl.py
    ```
