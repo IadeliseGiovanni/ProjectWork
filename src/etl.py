@@ -140,6 +140,8 @@ def transform(dati) :
 
     duplicati = dati[COLONNE_INPUT].duplicated(keep="first")
     aggiungi_motivo(duplicati, "riga duplicata")
+    email_duplicate = dati["email"].notna() & dati["email"].duplicated(keep="first")
+    aggiungi_motivo(email_duplicate, "email duplicata nel file")
     aggiungi_motivo(dati["nome"].eq(""), "nome mancante")
     aggiungi_motivo(dati["cognome"].eq(""), "cognome mancante")
     aggiungi_motivo(
@@ -147,6 +149,10 @@ def transform(dati) :
         "email mancante o non valida",
     )
     aggiungi_motivo(dati["data_assunzione"].isna(), "data assunzione mancante o non valida")
+    aggiungi_motivo(
+        dati["data_assunzione"] > pd.Timestamp.today().normalize(),
+        "data assunzione futura",
+    )
     aggiungi_motivo(dati["reparto"].isna(), "reparto mancante")
     aggiungi_motivo(
         dati["stipendio"].isna(),
@@ -171,6 +177,36 @@ def transform(dati) :
     print(dati_puliti)
 
     return dati_puliti, righe_scartate
+
+
+def verifica_qualita(dati_puliti):
+    colonne_obbligatorie = [
+        "nome",
+        "cognome",
+        "email",
+        "data_assunzione",
+        "stipendio",
+        "reparto",
+    ]
+    controlli = {
+        "campi obbligatori mancanti": dati_puliti[colonne_obbligatorie].isna().any().any(),
+        "email duplicate": dati_puliti["email"].duplicated().any(),
+        "stipendi negativi": (dati_puliti["stipendio"] < 0).any(),
+        "date di assunzione future": (
+            pd.to_datetime(dati_puliti["data_assunzione"])
+            > pd.Timestamp.today().normalize()
+        ).any(),
+    }
+    print("\n--- Controlli qualità dopo la pulizia ---")
+    for nome_controllo, esito in controlli.items():
+        print(f"{nome_controllo}: {'ERRORE' if esito else 'OK'}")
+
+    errori = [nome for nome, esito in controlli.items() if esito]
+    if errori:
+        raise ValueError(
+            "I controlli qualità hanno rilevato problemi: "
+            + ", ".join(errori)
+        )
 
 
 def load(dati_puliti, engine) :
@@ -244,11 +280,15 @@ def esegui_pipeline() :
     )
     try :
         dati_puliti, righe_scartate = transform(dati_originali)
+        verifica_qualita(dati_puliti)
         FILE_SCARTI.parent.mkdir(parents=True, exist_ok=True)
         righe_scartate.to_csv(FILE_SCARTI, index=False, encoding="utf-8")
         print(f"Righe lette: {len(dati_originali)}")
         print(f"Righe valide: {len(dati_puliti)}")
         print(f"Righe scartate: {len(righe_scartate)} ({FILE_SCARTI})")
+        if not righe_scartate.empty:
+            print("Motivi degli scarti:")
+            print(righe_scartate["motivo_scarto"].value_counts().to_string())
         numero_caricati, gia_presenti = load(dati_puliti, engine)
         print(f"Righe caricate in PostgreSQL: {numero_caricati}")
         print(f"Righe già presenti (email): {gia_presenti}")

@@ -1,77 +1,188 @@
-# Project Work - Gestionale Aziendale
+# Project Work - Gestionale Dipendenti
 
-Applicazione didattica per gestire dipendenti, analizzare i dati con Pandas e pulire/importare nuovi record con una pipeline ETL.
+Project Work didattico per seguire il percorso dei dati: gestione dei dipendenti con Python e PostgreSQL, pipeline ETL, analisi con pandas, visualizzazioni e primi modelli di Machine Learning. Il progetto include anche un assistente che traduce domande in italiano in query PostgreSQL di sola lettura.
 
-## Requisiti
+## Obiettivi
 
-- Python 3.10 o superiore
-- PostgreSQL
-- Database `academy`
-- Utente PostgreSQL `postgres`
+- Gestire dipendenti e dipartimenti da un'applicazione Python a menu.
+- Conservare i dati relazionali in PostgreSQL e sincronizzare una copia CSV.
+- Pulire e caricare nuovi record con una pipeline ETL pandas/SQLAlchemy.
+- Eseguire query analitiche e creare grafici a partire dalle VIEW SQL.
+- Addestrare e confrontare modelli di classificazione didattici.
+- Comprendere come si integrano un servizio AI e un database senza inviare all'AI le righe dei dipendenti.
 
-## Installazione
+## Tecnologie
 
-1. Creare un ambiente virtuale Python:
-   ```powershell
-   python -m venv .venv
-   .venv\Scripts\Activate.ps1
-   ```
+Python, PostgreSQL, psycopg2, pandas, NumPy, SQLAlchemy, Jupyter, matplotlib, seaborn, scikit-learn, OpenAI API e sqlglot.
 
-2. Installare le dipendenze:
-   ```powershell
-   pip install -r requirements.txt
-   ```
+## Architettura
 
-3. Creare le tabelle e i dati iniziali nel database:
-   ```powershell
-   psql -h localhost -U postgres -d academy -f sql\create_tables.sql
-   ```
+```text
+Gestionale Python ─────┐
+Pipeline ETL pandas ───┼── PostgreSQL (dipendente, dipartimento, VIEW)
+Notebook pandas/ML ────┘             │
+                                     └── grafici in output/
+Assistente SQL: domanda + schema → OpenAI → SQL validato
+                                      → conferma → PostgreSQL read-only
+```
 
-4. Avviare l'applicazione:
-   ```powershell
-   python src\main.py
-   ```
+Il database PostgreSQL è la fonte dati principale. `data\dipendenti.csv` è una copia sincronizzata dal gestionale. L'assistente invia al modello solo la domanda e i nomi/tipi delle colonne; i risultati delle query restano nel programma e vengono mostrati localmente.
 
-5. Per eseguire l'analisi Pandas in Jupyter:
-   ```powershell
-   jupyter notebook notebooks\analisi_dipendenti.ipynb
-   ```
-   Il notebook legge i fogli `Dipendente` e `Reparto` di `dataset_dipendenti_dipartimenti.xlsx`, esporta il foglio dipendenti in CSV e mostra pulizia e imputazione. Selezionare come kernel l'ambiente `.venv` del progetto, dove è disponibile `openpyxl`, poi eseguire le celle.
+## Struttura del progetto
 
-6. Per il laboratorio di Machine Learning sui dipendenti:
-   ```powershell
-   jupyter notebook notebooks\modello_ml_dipendenti.ipynb
-   ```
-   Il notebook legge da PostgreSQL reparto, data di assunzione e stipendio; costruisce le feature reparto/anzianità e addestra una Regressione Logistica. La mediana viene calcolata solo sugli stipendi del training set. Seleziona il kernel `.venv` e imposta `DB_PASSWORD` come descritto sotto. Le dipendenze, incluso `scikit-learn`, si installano con `pip install -r requirements.txt`.
+```text
+ProjectWork/
+├── data/                       # CSV del gestionale e input ETL
+├── notebooks/
+│   ├── analisi_dipendenti.ipynb
+│   ├── data_visualization.ipynb
+│   └── modello_ml_dipendenti.ipynb
+├── output/                     # Grafici prodotti dal notebook
+├── sql/
+│   ├── create_tables.sql
+│   ├── view.sql
+│   └── readonly_user.sql
+├── src/
+│   ├── assistente_sql.py
+│   ├── configurazione.py
+│   ├── etl.py
+│   ├── gestionale.py
+│   └── main.py
+├── tests/
+├── .env.example
+├── requirements.txt
+└── settings.csv
+```
 
-7. Per eseguire la pipeline ETL sui nuovi dipendenti:
-   ```powershell
-   python src\etl.py
-   ```
+## Installazione su Windows
 
-## Configurazione database
+Prerequisiti: Python 3.10 o superiore, PostgreSQL e un database chiamato `academy`.
 
-Le impostazioni del progetto sono in `settings.csv` nella cartella principale. Il file deve avere le otto colonne previste e una sola riga; `DB_CONNECTION_URL` indica l'host e la porta nel formato `localhost:5432`. I percorsi di input e output sono relativi alla cartella principale del progetto se non sono assoluti.
+Da PowerShell, nella cartella del progetto:
 
-La password non è salvata nel CSV: il campo `DB_PASSWORD` contiene `${DB_PASSWORD}` e il programma legge la password dalla variabile d'ambiente omonima. In PowerShell, impostarla prima di avviare il gestionale o l'ETL:
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+Inizializza tabelle e dati didattici:
+
+```powershell
+psql -h localhost -U postgres -d academy -f sql\create_tables.sql
+```
+
+Le VIEW analitiche si creano separatamente:
+
+```powershell
+psql -h localhost -U postgres -d academy -f sql\view.sql
+```
+
+Gli script non eseguono `DROP` o altre operazioni distruttive. Il seed iniziale contiene pochi dipendenti a scopo didattico: non è sufficiente per trarre conclusioni statistiche affidabili.
+
+## Configurazione PostgreSQL
+
+`settings.csv` contiene host/porta, database, utente e percorsi ETL. La password non va inserita nel CSV: il campo `DB_PASSWORD` deve rimanere `${DB_PASSWORD}`. Prima di avviare il gestionale, l'ETL o i notebook che usano `get_connessione()`, impostare la variabile nel terminale:
 
 ```powershell
 $env:DB_PASSWORD = "la_tua_password"
+```
+
+La variabile vale solo per la sessione PowerShell corrente. Non salvarla nel codice o in un file versionato.
+
+## Gestionale
+
+Avvia il menu testuale con:
+
+```powershell
 python src\main.py
 ```
 
-Il database configurato è `academy` e l'utente predefinito è `postgres`; host, porta, file ETL e percorsi si possono cambiare in `settings.csv`.
+Il gestionale legge e aggiorna le tabelle `dipendente` e `dipartimento`. All'avvio sincronizza il CSV: se la tabella dipendente è vuota importa i record CSV, altrimenti aggiorna la copia CSV dal database. Il menu include aggiunta, ricerca, modifica, riepiloghi e avvio della pipeline ETL.
 
-Il gestionale usa le tabelle PostgreSQL `dipendente` e `dipartimento`; il CSV in `data\dipendenti.csv` viene mantenuto sincronizzato come copia dei dati.
+## Pipeline ETL
 
-## Flusso integrato CSV e PostgreSQL
+Esegui la pipeline con:
 
-Il database PostgreSQL è il riferimento per il gestionale. Al primo avvio, se la tabella `dipendente` è vuota, i dipendenti del CSV vengono importati nel database; se contiene già dati, il CSV viene aggiornato come copia dei dati del database. Aggiunta, modifica e aumento degli stipendi aggiornano entrambi. La modifica si seleziona tramite ID.
-Dal menu del gestionale è disponibile anche l'opzione `9` per eseguire la pipeline ETL sui nuovi dipendenti e risincronizzare subito il CSV in memoria.
+```powershell
+python src\etl.py
+```
 
-## Pipeline ETL 
+`src\etl.py` legge il CSV indicato da `settings.csv`, normalizza date, stipendi, email e reparti, scarta i record non validi e salva i motivi in `data\dipendenti_scartati.csv`. I controlli comprendono campi obbligatori, email duplicate, date future, stipendi negativi e associazione ai reparti presenti nel database. Un secondo controllo verifica che nel DataFrame pulito non restino errori e stampa il riepilogo degli scarti. Le email già presenti nel database non vengono ricaricate.
 
-`src\etl.py` genera il file di input indicato in `settings.csv` con dati di esempio se non esiste, poi lo legge e pulisce con Pandas: elimina duplicati, converte date e stipendi, e scarta le righe con email o data assenti/non valide. Le righe scartate, con il motivo, vengono salvate nel file di output configurato. I record validi vengono caricati con `pandas.to_sql()` nella tabella relazionale `dipendente`; l'ID viene generato dal database, `HR` viene associato a `Risorse Umane` e il reparto `Finance` è incluso nel seed SQL. Le email già presenti vengono saltate, così una seconda esecuzione non duplica i dipendenti. Prima di eseguire l'ETL, inizializzare o aggiornare il database con `sql\create_tables.sql`.
+## Analisi esplorativa e visualizzazioni
 
-# ProjectWork
-Project work didattico: gestionale dipendenti con Python e PostgreSQL, in evoluzione verso analisi dati con Pandas/NumPy, pipeline ETL, visualizzazioni, machine learning e integrazione con AI generativa.
+- `notebooks\analisi_dipendenti.ipynb` analizza i fogli `Dipendente` e `Reparto` del workbook `dataset_dipendenti_dipartimenti.xlsx`, mostrando qualità, pulizia e imputazione.
+- `notebooks\data_visualization.ipynb` legge le VIEW PostgreSQL usando la stessa configurazione `settings.csv`/`DB_PASSWORD` del gestionale. Crea grafici per stipendi medi, distribuzione per reparto e assunzioni per anno; i PNG sono salvati in `output\`.
+
+Per aprire un notebook:
+
+```powershell
+jupyter notebook notebooks\analisi_dipendenti.ipynb
+```
+
+Seleziona il kernel `.venv` del progetto e imposta `DB_PASSWORD` nella sessione da cui avvii Jupyter.
+
+## Machine Learning e valutazione
+
+Apri `notebooks\modello_ml_dipendenti.ipynb` con il kernel `.venv`. Il notebook legge da PostgreSQL tramite pandas, calcola l'anzianità, divide i dati in training e test, calcola la mediana dello stipendio sul solo training set e usa reparto/anzianità come feature. Lo stipendio non viene passato al modello come feature.
+
+Il notebook introduce Regressione Logistica, `fit()`, `predict()`, `score()`, accuracy, confusion matrix, precision, recall e F1-score. Confronta Logistic Regression, Decision Tree e Random Forest sullo stesso split, e genera un report testuale. Include una panoramica didattica di IaaS/PaaS/SaaS e AWS, Azure e GCP; non richiede un deployment cloud.
+
+Con pochi dati o classi mancanti nel test il notebook interrompe la valutazione con un messaggio, invece di inventare metriche. I punteggi non sono una valutazione per decisioni HR reali.
+
+## Assistente AI per query SQL
+
+1. Crea un utente PostgreSQL con soli permessi di lettura. Dopo aver creato le VIEW, esegui come amministratore:
+
+   ```powershell
+   psql -h localhost -U postgres -d academy -f sql\readonly_user.sql
+   ```
+
+   Imposta la password in modo interattivo con `\password dipendenti_readonly` dentro `psql`; non scriverla nel file SQL.
+
+2. Crea la configurazione locale:
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+   Inserisci nel file `.env` la tua `OPENAI_API_KEY`, la password del ruolo read-only e, se necessario, modifica `OPENAI_MODEL`. `.env` è escluso da Git; non committare mai credenziali reali.
+
+3. Avvia il programma:
+
+   ```powershell
+   python src\assistente_sql.py
+   ```
+
+L'assistente legge le colonne reali da `information_schema`, invia all'API la domanda e i soli metadati dello schema, mostra la query generata, ne verifica la sintassi e limita le relazioni e funzioni ammesse. Dopo la conferma esplicita, la query viene eseguita con una transazione read-only e il ruolo PostgreSQL dedicato. Sono ammesse solo singole `SELECT`; scritture, query multiple, CTE, tabelle non autorizzate e funzioni non ammesse vengono rifiutate. I risultati non vengono inviati all'API. Evita comunque di includere dati personali nella domanda.
+
+Esempi:
+
+- Quanti dipendenti ci sono per reparto?
+- Qual è lo stipendio medio per dipartimento?
+- Quali sono i cinque stipendi più alti?
+- Quanti dipendenti sono stati assunti per anno?
+- Qual è il reparto con lo stipendio medio più alto?
+
+## Test
+
+Esegui i test unitari senza collegarti al database:
+
+```powershell
+python -m unittest discover -s tests
+```
+
+I test verificano i controlli ETL e i rifiuti delle query non consentite. Per provare l'intero flusso servono PostgreSQL configurato, il ruolo read-only e una chiave OpenAI valida.
+
+## Limiti e sviluppi futuri
+
+- Il seed è piccolo: modelli e metriche sono esercizi, non strumenti decisionali.
+- La mediana dello stipendio è una soglia didattica, non un criterio HR.
+- L'assistente dipende dalla disponibilità dell'API OpenAI; modello e costi dipendono dalla configurazione dell'account.
+- Un trasferimento cloud richiederebbe endpoint, segreti gestiti, rete, permessi, backup e controllo dei costi; il codice non effettua alcun deployment.
+- Sviluppi possibili: più test automatici, dataset più ampio e autorizzato, validazione temporale dei modelli, migrazioni DB e gestione centralizzata dei segreti.
+
+## Demo finale
+
+La scaletta della presentazione da 10 minuti e le domande tecniche sono in [`DEMO.md`](./DEMO.md).
