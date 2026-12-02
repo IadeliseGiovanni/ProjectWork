@@ -1,4 +1,4 @@
-python src\main.py# Demo del Project Work - 10 minuti
+# Presentazione cliente - Piattaforma dati del personale (10 minuti)
 
 ## Prima della presentazione
 
@@ -13,9 +13,9 @@ python src\main.py# Demo del Project Work - 10 minuti
 
 ### 0:00–0:45 | Introduzione
 
-> Presento un gestionale didattico per seguire il percorso dei dati dei dipendenti: dall'inserimento nel database, alla pulizia e analisi, fino a una prima previsione e a un assistente per le query.
+> Presento una soluzione integrata per gestire e analizzare i dati del personale: dal caricamento controllato in PostgreSQL, alla produzione di indicatori e report, fino all'esplorazione di modelli analitici e a un assistente per interrogare i dati in linguaggio naturale.
 
-Spiega il problema: informazioni gestite in più file sono difficili da mantenere coerenti e da analizzare. Il progetto usa PostgreSQL come fonte principale e Python per elaborare i dati.
+Inquadra il bisogno: le informazioni distribuite tra file e sistemi sono difficili da mantenere coerenti e da trasformare in indicatori affidabili. La soluzione usa PostgreSQL come fonte dati e Python per orchestrare gestione, controlli e analisi.
 
 ### 0:45–1:45 | Architettura e gestionale
 
@@ -25,7 +25,7 @@ Mostra la struttura del repository e avvia, se il database è disponibile:
 python src\main.py
 ```
 
-Spiega che il menu esegue operazioni sul database e sincronizza una copia CSV. Indica le tabelle `dipendente` e `dipartimento` e la relazione tramite `id_dipartimento`.
+Descrivi il flusso operativo: il menu gestisce i record nel database e sincronizza una copia CSV. Indica le tabelle `dipendente` e `dipartimento` e la relazione tramite `id_dipartimento`.
 
 ### 1:45–2:45 | PostgreSQL e SQL
 
@@ -39,15 +39,15 @@ Apri `src\etl.py` e illustra:
 2. **Transform**: normalizzazione di date, email e stipendi, rimozione duplicati e scarti motivati.
 3. **Load**: collegamento ai reparti esistenti e caricamento dei record validi.
 
-Indica i controlli qualità aggiunti: email duplicate, date future, campi mancanti, stipendi negativi e reparti non riconosciuti. Se l'ETL viene eseguito dal menu, non ripeterlo inutilmente nella presentazione.
+Evidenzia i controlli di qualità: email duplicate, date future, campi mancanti, retribuzioni negative e reparti non riconosciuti. Se la pipeline è già stata eseguita dal menu, mostra il riepilogo invece di ripeterla.
 
 ### 3:45–4:45 | Analisi e visualizzazioni
 
-Mostra brevemente `notebooks\analisi_dipendenti.ipynb` e poi i grafici prodotti da `notebooks\data_visualization.ipynb` nella cartella `output\`. Spiega che SQL aggrega nelle VIEW e pandas riceve i risultati come DataFrame.
+Mostra brevemente `notebooks\analisi_dipendenti.ipynb` e poi i grafici prodotti da `notebooks\data_visualization.ipynb` nella cartella `output\`. Spiega il ruolo delle VIEW SQL nel calcolo degli indicatori e di pandas nella preparazione dei report.
 
-### 4:45–6:30 | Machine Learning
+### 4:45–6:30 | Analisi predittiva esplorativa
 
-Apri `notebooks\modello_ml_dipendenti.ipynb`. Spiega:
+Apri `notebooks\modello_ml_dipendenti.ipynb`. Presenta il caso d'uso e chiarisci che si tratta di un'analisi esplorativa, non di uno strumento decisionale HR:
 
 - il modello distingue stipendio sopra la mediana da stipendio sotto o uguale;
 - reparto e anzianità sono le feature, lo stipendio non viene usato come feature;
@@ -55,17 +55,17 @@ Apri `notebooks\modello_ml_dipendenti.ipynb`. Spiega:
 - `fit()` addestra, `predict()` produce classi e `score()` calcola l'accuracy;
 - confusion matrix, precision, recall e F1-score descrivono tipi diversi di errore.
 
-Mostra il confronto tra Regressione Logistica, Decision Tree e Random Forest solo se il notebook dispone di dati sufficienti. Non presentare un punteggio come risultato reale se la cella non è stata eseguita sul database.
+Mostra il confronto tra Regressione Logistica, Decision Tree e Random Forest solo se il notebook dispone di dati sufficienti. Cita metriche solo se la cella è stata eseguita sul database utilizzato per la presentazione; non attribuire al modello risultati non verificati.
 
 ### 6:30–7:15 | Cloud
 
-Spiega con un esempio semplice:
+Inquadra brevemente le opzioni architetturali:
 
 - **IaaS**: risorse virtuali da amministrare;
 - **PaaS**: piattaforma gestita per eseguire il software;
 - **SaaS**: applicazione pronta all'uso.
 
-AWS S3 e Azure Blob Storage conservano file; AWS RDS e Azure SQL offrono database gestiti; BigQuery è un servizio analitico per grandi volumi. In un trasferimento cambierebbero endpoint, credenziali, rete, permessi, backup e costi, non il concetto di base di Python e SQL. Il progetto non effettua deployment.
+AWS S3 e Azure Blob Storage conservano file; AWS RDS e Azure SQL offrono database gestiti; BigQuery è un servizio analitico per grandi volumi. Un'eventuale migrazione richiederebbe endpoint, gestione dei segreti, rete, permessi, backup e controllo dei costi. Il repository non effettua deployment cloud.
 
 ### 7:15–8:30 | Assistente AI per SQL
 
@@ -81,9 +81,9 @@ Se mancano credenziali o rete, presenta il flusso dal codice e dichiara che la c
 
 ### 8:30–9:15 | Conclusioni
 
-> Il progetto mostra il percorso completo: PostgreSQL conserva i dati, l'ETL li controlla, i notebook li analizzano e Python addestra un modello didattico. L'AI aiuta a formulare SQL, ma l'applicazione mantiene la validazione, la conferma e i privilegi read-only.
+> La soluzione copre il flusso dei dati: PostgreSQL li conserva, l'ETL ne controlla la qualità, le VIEW e i notebook producono indicatori e analisi. L'assistente AI supporta la formulazione delle query, mentre validazione, conferma esplicita e privilegi read-only restano sotto il controllo dell'applicazione.
 
-Riconosci i limiti: seed ridotto, risultati ML non generalizzabili, dipendenza dalla disponibilità dell'API e necessità di proteggere credenziali e dati personali.
+Dichiara i limiti attuali: dataset ridotto, metriche ML non generalizzabili, dipendenza dal provider AI e necessità di proteggere credenziali e dati personali. Per un impiego operativo servirebbero dati rappresentativi e autorizzati, validazione con gli stakeholder e controlli organizzativi e tecnici adeguati.
 
 ### 9:15–10:00 | Domande
 
@@ -117,4 +117,4 @@ La domanda e i metadati dello schema necessari a formulare SQL. Il codice non in
 Endpoint, gestione dei segreti, rete, permessi, backup, costi e responsabilità operative. La logica applicativa Python/SQL rimarrebbe simile, con le opportune modifiche di connessione.
 
 **Quali sono i limiti del modello?**  
-Dipende dalla qualità e quantità dei dati, dalla soglia scelta e dallo split. È un esercizio formativo, non va usato per decisioni su persone.
+Dipende dalla qualità e quantità dei dati, dalla soglia scelta e dallo split. È una valutazione esplorativa su un campione limitato e non va usata per decisioni individuali o retributive.

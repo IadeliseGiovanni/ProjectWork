@@ -1,15 +1,20 @@
-# Project Work - Gestionale Dipendenti
+# Piattaforma di gestione e analisi dei dati del personale
 
-Project Work didattico per seguire il percorso dei dati: gestione dei dipendenti con Python e PostgreSQL, pipeline ETL, analisi con pandas, visualizzazioni e primi modelli di Machine Learning. Il progetto include anche un assistente che traduce domande in italiano in query PostgreSQL di sola lettura.
+Soluzione integrata Python e PostgreSQL per gestire i dati del personale e renderli utilizzabili per analisi operative. Il flusso comprende gestione dei record, controlli e caricamento ETL, viste SQL, report grafici, una valutazione esplorativa di modelli di classificazione e un assistente AI per interrogare il database con linguaggio naturale.
 
-## Obiettivi
+## Valore applicativo
 
-- Gestire dipendenti e dipartimenti da un'applicazione Python a menu.
-- Conservare i dati relazionali in PostgreSQL e sincronizzare una copia CSV.
-- Pulire e caricare nuovi record con una pipeline ETL pandas/SQLAlchemy.
-- Eseguire query analitiche e creare grafici a partire dalle VIEW SQL.
-- Addestrare e confrontare modelli di classificazione didattici.
-- Comprendere come si integrano un servizio AI e un database senza inviare all'AI le righe dei dipendenti.
+- Centralizza i dati di dipendenti e reparti in un database relazionale.
+- Rende verificabili la pulizia dei dati, le righe scartate e i motivi dello scarto.
+- Espone indicatori aggregati tramite viste SQL e grafici riutilizzabili.
+- Consente di esplorare un caso d'uso di classificazione sui dati disponibili.
+- Offre un'interfaccia in linguaggio naturale per generare query SQL, mantenendo validazione e privilegi read-only.
+
+## Ambito e stato della soluzione
+
+Il repository contiene un prototipo locale con componenti applicativi, analitici e di integrazione. L'esecuzione completa dipende dalla configurazione di PostgreSQL, delle credenziali e del provider AI scelto. Il dataset incluso è limitato e serve a verificare il flusso: non è rappresentativo di una popolazione aziendale. Il modello ML è esplorativo e non va usato per decisioni individuali in ambito HR.
+
+Prima di un eventuale uso in produzione servirebbero, tra le altre cose, una valutazione privacy e sicurezza, dati autorizzati e rappresentativi, gestione operativa dei segreti, monitoraggio, backup, test d'integrazione e validazione del modello con i referenti di business.
 
 ## Tecnologie
 
@@ -26,7 +31,7 @@ Assistente SQL: domanda + schema → OpenAI o Groq → SQL validato
                                                 → conferma → PostgreSQL read-only
 ```
 
-Il database PostgreSQL è la fonte dati principale. `data\dipendenti.csv` è una copia sincronizzata dal gestionale. L'assistente invia al modello solo la domanda e i nomi/tipi delle colonne; i risultati delle query restano nel programma e vengono mostrati localmente.
+Il database PostgreSQL è la fonte dati principale; `data\dipendenti.csv` è una copia sincronizzata dal gestionale. L'assistente invia al provider selezionato solo la domanda e i metadati dello schema necessari a formulare SQL. Le righe dei dipendenti e i risultati delle query non vengono inviati al modello. Evitare comunque di inserire dati personali nella domanda.
 
 ## Struttura del progetto
 
@@ -66,7 +71,7 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-Inizializza tabelle e dati didattici:
+Inizializza le tabelle e i record di esempio:
 
 ```powershell
 psql -h localhost -U postgres -d academy -f sql\create_tables.sql
@@ -78,7 +83,7 @@ Le VIEW analitiche si creano separatamente:
 psql -h localhost -U postgres -d academy -f sql\view.sql
 ```
 
-Gli script non eseguono `DROP` o altre operazioni distruttive. Il seed iniziale contiene pochi dipendenti a scopo didattico: non è sufficiente per trarre conclusioni statistiche affidabili.
+Gli script non eseguono `DROP` o altre operazioni distruttive. Il seed contiene pochi record per verificare la configurazione e il flusso applicativo; non è sufficiente per trarre conclusioni statistiche affidabili.
 
 ## Configurazione PostgreSQL
 
@@ -110,10 +115,10 @@ python src\etl.py
 
 `src\etl.py` legge il CSV indicato da `settings.csv`, normalizza date, stipendi, email e reparti, scarta i record non validi e salva i motivi in `data\dipendenti_scartati.csv`. I controlli comprendono campi obbligatori, email duplicate, date future, stipendi negativi e associazione ai reparti presenti nel database. Un secondo controllo verifica che nel DataFrame pulito non restino errori e stampa il riepilogo degli scarti. Le email già presenti nel database non vengono ricaricate.
 
-## Analisi esplorativa e visualizzazioni
+## Analisi dei dati e report visuali
 
-- `notebooks\analisi_dipendenti.ipynb` analizza i fogli `Dipendente` e `Reparto` del workbook `dataset_dipendenti_dipartimenti.xlsx`, mostrando qualità, pulizia e imputazione.
-- `notebooks\data_visualization.ipynb` legge le VIEW PostgreSQL usando la stessa configurazione `settings.csv`/`DB_PASSWORD` del gestionale. Crea grafici per stipendi medi, distribuzione per reparto e assunzioni per anno; i PNG sono salvati in `output\`.
+- `notebooks\analisi_dipendenti.ipynb` profila i fogli `Dipendente` e `Reparto` di `dataset_dipendenti_dipartimenti.xlsx`, applica regole di standardizzazione e imputazione e confronta i dati prima e dopo i controlli.
+- `notebooks\data_visualization.ipynb` legge le VIEW PostgreSQL con la configurazione `settings.csv`/`DB_PASSWORD` e genera report grafici per retribuzione media per reparto, composizione del personale e andamento annuale delle assunzioni. I PNG sono salvati in `output\`.
 
 Per aprire un notebook:
 
@@ -123,13 +128,13 @@ jupyter notebook notebooks\analisi_dipendenti.ipynb
 
 Seleziona il kernel `.venv` del progetto e imposta `DB_PASSWORD` nella sessione da cui avvii Jupyter.
 
-## Machine Learning e valutazione
+## Valutazione esplorativa di Machine Learning
 
-Apri `notebooks\modello_ml_dipendenti.ipynb` con il kernel `.venv`. Il notebook legge da PostgreSQL tramite pandas, calcola l'anzianità, divide i dati in training e test, calcola la mediana dello stipendio sul solo training set e usa reparto/anzianità come feature. Lo stipendio non viene passato al modello come feature.
+Apri `notebooks\modello_ml_dipendenti.ipynb` con il kernel `.venv`. Il notebook legge i dati da PostgreSQL con pandas, calcola l'anzianità, divide i dati in training e test e definisce il target come retribuzione sopra o sotto la mediana del training set. Le feature sono reparto e anzianità; la retribuzione non viene usata come feature.
 
-Il notebook introduce Regressione Logistica, `fit()`, `predict()`, `score()`, accuracy, confusion matrix, precision, recall e F1-score. Confronta Logistic Regression, Decision Tree e Random Forest sullo stesso split, e genera un report testuale. Include una panoramica didattica di IaaS/PaaS/SaaS e AWS, Azure e GCP; non richiede un deployment cloud.
+Il notebook confronta Regressione Logistica, Decision Tree e Random Forest sullo stesso split e riporta accuracy, confusion matrix, precision, recall e F1-score. Le metriche descrivono il campione analizzato e non costituiscono una valutazione predittiva affidabile su nuovi dati.
 
-Con pochi dati o classi mancanti nel test il notebook interrompe la valutazione con un messaggio, invece di inventare metriche. I punteggi non sono una valutazione per decisioni HR reali.
+Con pochi dati o classi mancanti nel test, la valutazione si interrompe con un messaggio esplicito. Il risultato è una prova di fattibilità analitica e non deve guidare decisioni su assunzioni, retribuzioni o singoli dipendenti.
 
 ## Assistente AI per query SQL
 
@@ -152,7 +157,7 @@ Con pochi dati o classi mancanti nel test il notebook interrompe la valutazione 
    - OpenAI: `AI_PROVIDER=openai`, `OPENAI_API_KEY` e, facoltativamente, `OPENAI_MODEL` (predefinito `gpt-4o-mini`).
    - Groq: `AI_PROVIDER=groq`, `GROQ_API_KEY`, `GROQ_MODEL` (predefinito `openai/gpt-oss-20b`) e `GROQ_BASE_URL` (predefinito `https://api.groq.com/openai/v1`).
 
-   L'impostazione predefinita resta OpenAI, così le configurazioni esistenti con `OPENAI_API_KEY` continuano a funzionare. Inserisci anche la password del ruolo read-only in `DB_READONLY_PASSWORD`. `.env` è escluso da Git: non committare mai credenziali reali. L'eventuale piano gratuito Groq può avere limiti di utilizzo definiti dal provider.
+   OpenAI resta il provider predefinito per mantenere la compatibilità con configurazioni esistenti. Inserisci anche la password del ruolo read-only in `DB_READONLY_PASSWORD`. `.env` è escluso da Git: non committare credenziali reali. La disponibilità e i limiti di eventuali piani gratuiti dipendono dal provider e dall'account.
 
 3. Avvia il programma:
 
@@ -182,11 +187,11 @@ I test verificano i controlli ETL, la selezione del provider e i rifiuti delle q
 
 ## Limiti e sviluppi futuri
 
-- Il seed è piccolo: modelli e metriche sono esercizi, non strumenti decisionali.
-- La mediana dello stipendio è una soglia didattica, non un criterio HR.
-- L'assistente dipende dalla disponibilità e dai limiti del provider AI scelto; modello, quote e possibili costi dipendono dalla configurazione dell'account.
-- Un trasferimento cloud richiederebbe endpoint, segreti gestiti, rete, permessi, backup e controllo dei costi; il codice non effettua alcun deployment.
-- Sviluppi possibili: più test automatici, dataset più ampio e autorizzato, validazione temporale dei modelli, migrazioni DB e gestione centralizzata dei segreti.
+- Il dataset incluso è ridotto e non supporta stime generalizzabili o valutazioni statistiche conclusive.
+- La soglia mediana è un criterio esplorativo scelto per l'analisi, non una policy retributiva.
+- L'assistente dipende dalla disponibilità e dai limiti del provider AI; quote e possibili costi dipendono dall'account.
+- Il repository non effettua deployment cloud. Un rilascio operativo richiederebbe configurazione degli endpoint, gestione centralizzata dei segreti, rete, permessi, backup e monitoraggio.
+- Prima dell'uso operativo sono necessari dataset autorizzati e rappresentativi, validazione con gli stakeholder, test d'integrazione e procedure di gestione e manutenzione.
 
 ## Demo finale
 
