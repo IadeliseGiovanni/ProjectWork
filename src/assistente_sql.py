@@ -19,7 +19,11 @@ from sqlglot.errors import ParseError
 ROOT_PROGETTO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT_PROGETTO / "src"))
 
-from configurazione import carica_impostazioni
+from configurazione import (
+    ConfigurazioneAI,
+    carica_configurazione_ai,
+    carica_impostazioni,
+)
 
 
 RELAZIONI_CONSENTITE = frozenset({
@@ -125,6 +129,15 @@ def estrai_schema(connessione) -> tuple[str, frozenset[str]]:
     return schema, frozenset(colonne_per_tabella)
 
 
+def crea_client_ai(configurazione: ConfigurazioneAI) -> OpenAI:
+    if configurazione.base_url is not None:
+        return OpenAI(
+            api_key=configurazione.api_key,
+            base_url=configurazione.base_url,
+        )
+    return OpenAI(api_key=configurazione.api_key)
+
+
 def genera_query(client: OpenAI, modello: str, domanda: str, schema: str) -> str:
     risposta = client.chat.completions.create(
         model=modello,
@@ -226,9 +239,10 @@ def main() -> int:
         print("La domanda non può essere vuota.")
         return 1
 
-    chiave_api = os.environ.get("OPENAI_API_KEY", "").strip()
-    if not chiave_api:
-        print("Imposta OPENAI_API_KEY nel file .env o nell'ambiente.")
+    try:
+        configurazione_ai = carica_configurazione_ai()
+    except (RuntimeError, ValueError) as errore:
+        print(errore)
         return 1
 
     try:
@@ -241,12 +255,19 @@ def main() -> int:
         print(f"Impossibile leggere lo schema PostgreSQL: {errore}")
         return 1
 
-    modello = os.environ.get("OPENAI_MODEL", "gpt-4o-mini").strip()
     try:
-        client = OpenAI(api_key=chiave_api)
-        query_generata = genera_query(client, modello, domanda, schema)
-    except (OpenAIError, RuntimeError) as errore:
-        print(f"Impossibile generare la query con OpenAI: {errore}")
+        client = crea_client_ai(configurazione_ai)
+        query_generata = genera_query(
+            client,
+            configurazione_ai.model,
+            domanda,
+            schema,
+        )
+    except (OpenAIError, RuntimeError, ValueError) as errore:
+        print(
+            "Impossibile generare la query con "
+            f"{configurazione_ai.provider}: {errore}"
+        )
         return 1
 
     print("\nQuery generata:")

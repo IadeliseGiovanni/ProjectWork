@@ -1,11 +1,11 @@
-# Demo del Project Work - 10 minuti
+python src\main.py# Demo del Project Work - 10 minuti
 
 ## Prima della presentazione
 
 - Avvia PostgreSQL e verifica che il database `academy` contenga le tabelle e le VIEW del progetto.
 - Installa le dipendenze con `python -m pip install -r requirements.txt`.
 - Imposta `DB_PASSWORD` nella sessione PowerShell.
-- Per la demo dell'assistente AI, configura `.env`, il ruolo read-only e una chiave OpenAI valida. Non mostrare né condividere chiavi o password.
+- Per la demo dell'assistente AI, configura `.env`, il ruolo read-only e una chiave valida per il provider selezionato (`AI_PROVIDER=openai` o `AI_PROVIDER=groq`). Non mostrare né condividere chiavi o password.
 - Apri i notebook in VS Code/Jupyter selezionando il kernel `.venv`.
 - Se il database contiene pochi dipendenti, mostra il messaggio di dati insufficienti del notebook ML: non sostituire i dati con risultati inventati.
 
@@ -109,7 +109,8 @@ Decision Tree e Random Forest possono descrivere relazioni diverse dalla Regress
 **Come si limita il rischio nell'assistente SQL?**  
 La query deve essere una singola `SELECT`, passa un validatore con allowlist, richiede conferma ed è eseguita in transazione read-only con un ruolo PostgreSQL dedicato.
 
-**Quali informazioni vengono inviate a OpenAI?**  
+**Quali informazioni vengono inviate al provider AI?**
+
 La domanda e i metadati dello schema necessari a formulare SQL. Il codice non invia righe o risultati del database; l'utente deve comunque evitare di inserire dati personali nella domanda.
 
 **Che cosa cambierebbe usando un database cloud?**  

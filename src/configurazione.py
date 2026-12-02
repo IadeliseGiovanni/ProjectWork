@@ -1,4 +1,5 @@
 import os
+from dataclasses import dataclass
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -7,6 +8,7 @@ import pandas as pd
 
 ROOT_PROGETTO = Path(__file__).resolve().parents[1]
 FILE_SETTINGS = ROOT_PROGETTO / "settings.csv"
+GROQ_BASE_URL_PREDEFINITO = "https://api.groq.com/openai/v1"
 COLONNE_SETTINGS = [
     "DB_CONNECTION_URL",
     "DB_NAME",
@@ -17,6 +19,50 @@ COLONNE_SETTINGS = [
     "INPUT_FILE_NAME",
     "OUTPUT_FILE_NAME",
 ]
+
+
+@dataclass(frozen=True)
+class ConfigurazioneAI:
+    provider: str
+    api_key: str
+    model: str
+    base_url: str | None
+
+
+def carica_configurazione_ai() -> ConfigurazioneAI:
+    provider = os.environ.get("AI_PROVIDER", "openai").strip().casefold()
+
+    if provider == "openai":
+        api_key = os.environ.get("OPENAI_API_KEY", "").strip()
+        if not api_key:
+            raise RuntimeError(
+                "Imposta OPENAI_API_KEY in .env o nell'ambiente "
+                "quando AI_PROVIDER=openai."
+            )
+        model = os.environ.get("OPENAI_MODEL", "gpt-4o-mini").strip()
+        if not model:
+            raise ValueError("OPENAI_MODEL non può essere vuoto.")
+        return ConfigurazioneAI(provider, api_key, model, None)
+
+    if provider == "groq":
+        api_key = os.environ.get("GROQ_API_KEY", "").strip()
+        if not api_key:
+            raise RuntimeError(
+                "Imposta GROQ_API_KEY in .env o nell'ambiente "
+                "quando AI_PROVIDER=groq."
+            )
+        model = os.environ.get("GROQ_MODEL", "openai/gpt-oss-20b").strip()
+        if not model:
+            raise ValueError("GROQ_MODEL non può essere vuoto.")
+        base_url = os.environ.get(
+            "GROQ_BASE_URL",
+            GROQ_BASE_URL_PREDEFINITO,
+        ).strip()
+        if not base_url:
+            raise ValueError("GROQ_BASE_URL non può essere vuoto.")
+        return ConfigurazioneAI(provider, api_key, model, base_url)
+
+    raise ValueError("AI_PROVIDER deve essere 'openai' oppure 'groq'.")
 
 
 def carica_impostazioni():

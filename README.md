@@ -13,7 +13,7 @@ Project Work didattico per seguire il percorso dei dati: gestione dei dipendenti
 
 ## Tecnologie
 
-Python, PostgreSQL, psycopg2, pandas, NumPy, SQLAlchemy, Jupyter, matplotlib, seaborn, scikit-learn, OpenAI API e sqlglot.
+Python, PostgreSQL, psycopg2, pandas, NumPy, SQLAlchemy, Jupyter, matplotlib, seaborn, scikit-learn, API OpenAI/Groq compatibili con OpenAI e sqlglot.
 
 ## Architettura
 
@@ -22,8 +22,8 @@ Gestionale Python ─────┐
 Pipeline ETL pandas ───┼── PostgreSQL (dipendente, dipartimento, VIEW)
 Notebook pandas/ML ────┘             │
                                      └── grafici in output/
-Assistente SQL: domanda + schema → OpenAI → SQL validato
-                                      → conferma → PostgreSQL read-only
+Assistente SQL: domanda + schema → OpenAI o Groq → SQL validato
+                                                → conferma → PostgreSQL read-only
 ```
 
 Il database PostgreSQL è la fonte dati principale. `data\dipendenti.csv` è una copia sincronizzata dal gestionale. L'assistente invia al modello solo la domanda e i nomi/tipi delle colonne; i risultati delle query restano nel programma e vengono mostrati localmente.
@@ -147,7 +147,12 @@ Con pochi dati o classi mancanti nel test il notebook interrompe la valutazione 
    Copy-Item .env.example .env
    ```
 
-   Inserisci nel file `.env` la tua `OPENAI_API_KEY`, la password del ruolo read-only e, se necessario, modifica `OPENAI_MODEL`. `.env` è escluso da Git; non committare mai credenziali reali.
+   Nel file `.env` scegli il provider con `AI_PROVIDER`:
+
+   - OpenAI: `AI_PROVIDER=openai`, `OPENAI_API_KEY` e, facoltativamente, `OPENAI_MODEL` (predefinito `gpt-4o-mini`).
+   - Groq: `AI_PROVIDER=groq`, `GROQ_API_KEY`, `GROQ_MODEL` (predefinito `openai/gpt-oss-20b`) e `GROQ_BASE_URL` (predefinito `https://api.groq.com/openai/v1`).
+
+   L'impostazione predefinita resta OpenAI, così le configurazioni esistenti con `OPENAI_API_KEY` continuano a funzionare. Inserisci anche la password del ruolo read-only in `DB_READONLY_PASSWORD`. `.env` è escluso da Git: non committare mai credenziali reali. L'eventuale piano gratuito Groq può avere limiti di utilizzo definiti dal provider.
 
 3. Avvia il programma:
 
@@ -155,7 +160,7 @@ Con pochi dati o classi mancanti nel test il notebook interrompe la valutazione 
    python src\assistente_sql.py
    ```
 
-L'assistente legge le colonne reali da `information_schema`, invia all'API la domanda e i soli metadati dello schema, mostra la query generata, ne verifica la sintassi e limita le relazioni e funzioni ammesse. Dopo la conferma esplicita, la query viene eseguita con una transazione read-only e il ruolo PostgreSQL dedicato. Sono ammesse solo singole `SELECT`; scritture, query multiple, CTE, tabelle non autorizzate e funzioni non ammesse vengono rifiutate. I risultati non vengono inviati all'API. Evita comunque di includere dati personali nella domanda.
+L'assistente legge le colonne reali da `information_schema` e invia al provider selezionato (OpenAI o Groq) la domanda e i soli metadati dello schema; non invia righe dei dipendenti né risultati delle query. Mostra la query generata, ne verifica la sintassi e limita relazioni e funzioni ammesse. Dopo la conferma esplicita, la query viene eseguita con una transazione read-only e il ruolo PostgreSQL dedicato. Sono ammesse solo singole `SELECT`; scritture, query multiple, CTE, tabelle non autorizzate e funzioni non ammesse vengono rifiutate. Evita comunque di includere dati personali nella domanda.
 
 Esempi:
 
@@ -173,13 +178,13 @@ Esegui i test unitari senza collegarti al database:
 python -m unittest discover -s tests
 ```
 
-I test verificano i controlli ETL e i rifiuti delle query non consentite. Per provare l'intero flusso servono PostgreSQL configurato, il ruolo read-only e una chiave OpenAI valida.
+I test verificano i controlli ETL, la selezione del provider e i rifiuti delle query non consentite; non chiamano le API. Per provare l'intero flusso servono PostgreSQL configurato, il ruolo read-only e una chiave valida per il provider scelto.
 
 ## Limiti e sviluppi futuri
 
 - Il seed è piccolo: modelli e metriche sono esercizi, non strumenti decisionali.
 - La mediana dello stipendio è una soglia didattica, non un criterio HR.
-- L'assistente dipende dalla disponibilità dell'API OpenAI; modello e costi dipendono dalla configurazione dell'account.
+- L'assistente dipende dalla disponibilità e dai limiti del provider AI scelto; modello, quote e possibili costi dipendono dalla configurazione dell'account.
 - Un trasferimento cloud richiederebbe endpoint, segreti gestiti, rete, permessi, backup e controllo dei costi; il codice non effettua alcun deployment.
 - Sviluppi possibili: più test automatici, dataset più ampio e autorizzato, validazione temporale dei modelli, migrazioni DB e gestione centralizzata dei segreti.
 

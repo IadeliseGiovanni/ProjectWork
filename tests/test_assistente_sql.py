@@ -1,6 +1,55 @@
+import os
 import unittest
+from unittest.mock import patch
 
-from src.assistente_sql import QueryNonValida, valida_query
+from src.assistente_sql import QueryNonValida, crea_client_ai, valida_query
+from configurazione import ConfigurazioneAI, carica_configurazione_ai
+
+
+class ConfigurazioneAITests(unittest.TestCase):
+    def test_openai_rimane_il_provider_predefinito(self):
+        with patch.dict(os.environ, {"OPENAI_API_KEY": "test-openai-key"}, clear=True):
+            configurazione = carica_configurazione_ai()
+
+        self.assertEqual(configurazione.provider, "openai")
+        self.assertEqual(configurazione.model, "gpt-4o-mini")
+        self.assertIsNone(configurazione.base_url)
+
+    def test_groq_usa_modello_e_base_url_predefiniti(self):
+        with patch.dict(
+            os.environ,
+            {"AI_PROVIDER": "groq", "GROQ_API_KEY": "test-groq-key"},
+            clear=True,
+        ):
+            configurazione = carica_configurazione_ai()
+
+        self.assertEqual(configurazione.provider, "groq")
+        self.assertEqual(configurazione.model, "openai/gpt-oss-20b")
+        self.assertEqual(
+            configurazione.base_url,
+            "https://api.groq.com/openai/v1",
+        )
+
+    def test_provider_selezionato_richiede_la_sua_chiave(self):
+        with patch.dict(os.environ, {"AI_PROVIDER": "groq"}, clear=True):
+            with self.assertRaisesRegex(RuntimeError, "GROQ_API_KEY"):
+                carica_configurazione_ai()
+
+    @patch("src.assistente_sql.OpenAI")
+    def test_client_groq_usa_base_url_compatibile(self, client_openai):
+        configurazione = ConfigurazioneAI(
+            provider="groq",
+            api_key="test-groq-key",
+            model="openai/gpt-oss-20b",
+            base_url="https://api.groq.com/openai/v1",
+        )
+
+        crea_client_ai(configurazione)
+
+        client_openai.assert_called_once_with(
+            api_key="test-groq-key",
+            base_url="https://api.groq.com/openai/v1",
+        )
 
 
 class ValidaQueryTests(unittest.TestCase):
